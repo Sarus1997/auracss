@@ -23,6 +23,20 @@ Include the generated files in your page:
 
 AuraCSS can also be used from its CSS source entry at `src/aura.css`. JavaScript is optional; CSS utilities and components work without it.
 
+## Create a project
+
+The `create-auracss` CLI scaffolds a Vanilla HTML, Vite, React (Vite), or Next.js (App Router) project:
+
+```sh
+npm create auracss@latest
+```
+
+This command requires the separate `create-auracss` package to be published to npm. To run the generator from this repository before publication:
+
+```sh
+node create-auracss/bin/create-auracss.js my-app --template react --skip-install
+```
+
 Run the JavaScript syntax checks with:
 
 ```sh

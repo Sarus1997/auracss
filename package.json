@@ -6,7 +6,8 @@
   "style": "dist/aura.css",
   "scripts": {
     "build": "node build.js",
-    "check": "node --check src/aura.js && node --check build.js"
+    "check": "node --check src/aura.js && node --check build.js && node --check create-auracss/bin/create-auracss.js",
+    "test": "node --test create-auracss/test/*.test.js"
   },
   "files": [
     "dist"
