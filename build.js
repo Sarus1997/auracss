@@ -2,35 +2,34 @@ const fs = require('fs');
 const path = require('path');
 
 const distDir = path.join(__dirname, 'dist');
+const srcDir = path.join(__dirname, 'src');
 if (!fs.existsSync(distDir)) {
   fs.mkdirSync(distDir, { recursive: true });
 }
 
 console.log('⚡ Building AuraCSS...');
 
-let combinedCSS = '';
+const cssEntryPath = path.join(srcDir, 'aura.css');
+if (!fs.existsSync(cssEntryPath)) throw new Error(`Missing stylesheet entry: ${cssEntryPath}`);
+const cssEntry = fs.readFileSync(cssEntryPath, 'utf8');
+const importPattern = /^\s*@import\s+["']([^"']+)["']\s*;/gm;
+const cssFiles = [];
+let importMatch;
+while ((importMatch = importPattern.exec(cssEntry)) !== null) {
+  const filePath = path.resolve(path.dirname(cssEntryPath), importMatch[1]);
+  const relativeToSrc = path.relative(srcDir, filePath);
+  if (relativeToSrc === '..' || relativeToSrc.startsWith(`..${path.sep}`) || path.isAbsolute(relativeToSrc)) {
+    throw new Error(`Stylesheet import is outside src/: ${importMatch[1]}`);
+  }
+  if (!fs.existsSync(filePath)) throw new Error(`Missing stylesheet source: ${filePath}`);
+  cssFiles.push(filePath);
+}
+if (cssFiles.length !== (cssEntry.match(/@import\b/g) || []).length) {
+  throw new Error(`Unsupported or malformed import in stylesheet entry: ${cssEntryPath}`);
+}
+if (!cssFiles.length) throw new Error(`No stylesheet imports found in: ${cssEntryPath}`);
 
-// 1. Read foundational styles in dependency order.
-const baseFiles = ['_variables.css', '_base.css', '_grid.css'];
-baseFiles.forEach(file => {
-  const p = path.join(__dirname, 'src', 'css', file);
-  if (!fs.existsSync(p)) throw new Error(`Missing stylesheet source: ${p}`);
-  combinedCSS += fs.readFileSync(p, 'utf8') + '\n';
-});
-
-// 2. Read components in a stable order.
-const compDir = path.join(__dirname, 'src', 'css', 'components');
-if (!fs.existsSync(compDir)) throw new Error(`Missing component stylesheet directory: ${compDir}`);
-fs.readdirSync(compDir).filter(f => f.endsWith('.css')).sort().forEach(file => {
-  combinedCSS += fs.readFileSync(path.join(compDir, file), 'utf8') + '\n';
-});
-
-// 3. Add effects and utilities in the same order as the CSS entry point.
-['_effects.css', '_utilities.css'].forEach(file => {
-  const p = path.join(__dirname, 'src', 'css', file);
-  if (!fs.existsSync(p)) throw new Error(`Missing stylesheet source: ${p}`);
-  combinedCSS += fs.readFileSync(p, 'utf8') + '\n';
-});
+const combinedCSS = cssFiles.map(filePath => fs.readFileSync(filePath, 'utf8')).join('\n');
 
 // 4. บันทึกไปที่ dist/aura.css
 fs.writeFileSync(path.join(distDir, 'aura.css'), combinedCSS);
@@ -43,7 +42,6 @@ fs.copyFileSync(srcJS, path.join(distDir, 'aura.js'));
 console.log('✅ JS Bundled: dist/aura.js');
 
 // 6. Assemble the showcase from its page and component fragments.
-const srcDir = path.join(__dirname, 'src');
 const pageSource = path.join(srcDir, 'pages', 'index.html');
 if (!fs.existsSync(pageSource)) throw new Error(`Missing page source: ${pageSource}`);
 

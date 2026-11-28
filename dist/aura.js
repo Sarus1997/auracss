@@ -4,7 +4,279 @@
   const allowedToastTypes = new Set(['info', 'success', 'warning', 'error']);
   const modalOpeners = new WeakMap();
   const offcanvasOpeners = new WeakMap();
+  const originalText = new WeakMap();
+  const originalAttributes = new WeakMap();
+  const supportedLanguages = new Set(['en', 'th']);
+  const localizedMessages = [
+    { th: 'เฟรมเวิร์ก CSS ที่ให้แสง กระจกฝ้า และการเคลื่อนไหวมาพร้อมกริดและยูทิลิตี้ครบแบบ Bootstrap', en: 'A CSS framework featuring ambient lighting, glass effects, motion, a responsive grid, and Bootstrap-style utilities.' },
+    { th: 'ข้ามไปยังเนื้อหาหลัก', en: 'Skip to main content' },
+    { th: 'เมนูหลัก', en: 'Main navigation' },
+    { th: 'ฟีเจอร์', en: 'Features' },
+    { th: 'ระบบ Grid', en: 'Grid system' },
+    { th: 'คอมโพเนนต์', en: 'Components' },
+    { th: 'สลับธีม', en: 'Toggle theme' },
+    { th: 'เปิดหรือปิดเมนูนำทาง', en: 'Toggle navigation menu' },
+    { th: 'เว็บที่มี', en: 'A website with' },
+    { th: 'แสงและมิติ', en: 'light and depth' },
+    { th: 'ในตัว', en: 'built in' },
+    { th: 'กริด 12 คอลัมน์และยูทิลิตี้ครบแบบ Bootstrap พร้อมสปอตไลท์ ลำแสงหมุนวน กระจกฝ้า และแอนิเมชันที่ใส่ได้ด้วยคลาสเดียว', en: 'A 12-column grid and Bootstrap-style utilities, paired with spotlights, rotating beams, glass effects, and animations you can add with a single class.' },
+    { th: 'เริ่มใช้งาน', en: 'Get started' },
+    { th: 'พร้อมใช้งานแล้ว ลองสลับธีมดูได้เลย', en: 'Ready to go! Try switching the theme.' },
+    { th: 'ลองแจ้งเตือน', en: 'Try a toast' },
+    { th: 'ไม่มี dependency', en: 'No dependencies' },
+    { th: 'สีตัวอย่าง', en: 'Color swatches' },
+    { th: 'แสงตอบสนองทุกการขยับ', en: 'Light that responds to every move' },
+    { th: 'เลื่อนเมาส์ผ่านการ์ดเพื่อดูแสงและมิติ', en: 'Move your cursor over the cards to explore light and depth.' },
+    { th: 'แสงไล่ตามพิกัดเมาส์จริงบนการ์ด ใช้ได้ด้วยคลาสเดียวและไม่ต้องใช้ไลบรารีเสริม', en: 'Light follows your cursor across the card. One class does it all, with no extra libraries.' },
+    { th: 'เอียงตามเมาส์ เหมือนถือการ์ดจริง', en: 'Tilts with your cursor, like holding a real card.' },
+    { th: 'ลำแสงวิ่งรอบกรอบ 360° ต่อเนื่อง', en: 'A beam continuously sweeps around the border.' },
+    { th: 'เปิด Offcanvas 🪟', en: 'Open offcanvas 🪟' },
+    { th: 'ให้กระจกฝ้าหลายระดับ', en: 'for layered glass effects.' },
+    { th: 'เรืองแสงรอบกล่อง ชี้เมาส์แล้วสว่างขึ้น', en: 'adds a glow around the container that brightens on hover.' },
+    { th: 'และเคารพโหมดลดการเคลื่อนไหว', en: 'and respects reduced-motion preferences.' },
+    { th: 'คลาสยูทิลิตี้', en: 'Utility classes' },
+    { th: 'คอลัมน์ต่อแถว', en: 'Columns per row' },
+    { th: 'กริดและยูทิลิตี้ ครบมือ', en: 'A complete grid and utility system' },
+    { th: 'ย่อหน้าต่างให้เห็นการเรียงตัวใหม่ตาม breakpoint', en: 'Resize the window to see the layout adapt at each breakpoint.' },
+    { th: 'ย่อหน้าต่างให้เห็นการเรียงตัวใหม่ตาม breakpoint พร้อม Row-Cols, Offset, Order และ Stack', en: 'Resize the window to see the layout adapt at each breakpoint, with row columns, offsets, ordering, and stack utilities.' },
+    { th: 'กำลังแสดง: มือถือ (1 คอลัมน์)', en: 'Showing: Mobile (1 column)' },
+    { th: 'กำลังแสดง: แท็บเล็ต (2 คอลัมน์)', en: 'Showing: Tablet (2 columns)' },
+    { th: 'กำลังแสดง: เดสก์ท็อป (4 คอลัมน์)', en: 'Showing: Desktop (4 columns)' },
+    { th: 'คอมโพเนนต์ใหม่ในชุด', en: 'New components in the kit' },
+    { th: 'Stepper และ Pagination', en: 'Stepper and pagination' },
+    { th: 'สมัคร', en: 'Sign up' },
+    { th: 'ติดตั้ง', en: 'Install' },
+    { th: 'ปรับแต่ง', en: 'Customize' },
+    { th: 'เปิดตัว', en: 'Launch' },
+    { th: 'ก่อนหน้า', en: 'Previous' },
+    { th: 'ถัดไป', en: 'Next' },
+    { th: 'ชื่อผู้ใช้', en: 'Username' },
+    { th: 'ตรวจสอบ', en: 'Check' },
+    { th: 'รับข่าวสาร', en: 'Subscribe to updates' },
+    { th: 'รายเดือน', en: 'Monthly' },
+    { th: 'รายปี', en: 'Yearly' },
+    { th: 'คัดลอกคำสั่งติดตั้ง', en: 'Copy installation command' },
+    { th: 'พร้อมใช้งาน', en: 'Ready to use' },
+    { th: 'พร้อมแล้ว', en: 'Ready?' },
+    { th: 'ลงมือเลย', en: 'Let’s get started' },
+    { th: 'ติดตั้งในหนึ่งบรรทัด ใช้ได้กับทุกเฟรมเวิร์ก', en: 'Install in one line and use it with any framework.' },
+    { th: 'คัดลอก', en: 'Copy' },
+    { th: 'วิธีติดตั้ง', en: 'Installation guide' },
+    { th: 'คำถามที่พบบ่อย', en: 'Frequently asked questions' },
+    { th: 'AuraCSS แตกต่างจาก CSS Framework ทั่วไปอย่างไร?', en: 'How is AuraCSS different from other CSS frameworks?' },
+    { th: 'AuraCSS โฟกัสไปที่เอฟเฟกต์แสงไฟ (Ambient Lighting) และ Micro-interactions ยุคใหม่ เช่น แสงไฟสปอร์ตไลท์ตามเมาส์, ขอบลำแสงหมุนวน 360 องศา โดยคุณไม่ต้องเสียเวลาเขียนโค้ด Shader หรือคำนวณคณิตศาสตร์ซับซ้อนเอง', en: 'AuraCSS focuses on ambient lighting and modern micro-interactions, such as cursor-following spotlights and 360-degree border beams, without requiring you to write shaders or handle complex math.' },
+    { th: 'รองรับการใช้งานร่วมกับ React, Vue หรือ Next.js หรือไม่?', en: 'Does it work with React, Vue, or Next.js?' },
+    { th: 'รองรับ 100% เพราะสร้างขึ้นด้วย Pure CSS และ Vanilla JS ที่เป็นมาตรฐานเว็บแท้ สามารถ Import ไปใช้ได้กับทุกเฟรมเวิร์กในโลก', en: 'Absolutely. Built with standard CSS and vanilla JavaScript, AuraCSS can be imported into any framework.' },
+    { th: 'สร้างขึ้นเพื่อยกระดับสุนทรียภาพแห่งการทำเว็บไซต์ นำเสนอการโต้ตอบที่ลื่นไหลและดีไซน์ระดับโลก', en: 'Made to elevate the craft of web design with fluid interactions and a polished visual style.' },
+    { th: 'ลิงก์ด่วน', en: 'Quick links' },
+    { th: 'ชุมชน', en: 'Community' },
+    { th: 'ติดตามข่าวสารล่าสุด', en: 'Stay up to date' },
+    { th: 'รับเทคนิคการดีไซน์ UI และอัปเดตเวอร์ชันใหม่ก่อนใคร', en: 'Get UI design tips and the latest version updates.' },
+    { th: 'อีเมลของคุณ', en: 'Your email' },
+    { th: 'กรอกอีเมลของคุณ', en: 'Enter your email' },
+    { th: 'ตัวอย่างฟอร์ม', en: 'Form demo' },
+    { th: 'แบบฟอร์มนี้ยังไม่ได้เชื่อมต่อระบบรับข่าวสาร', en: 'This form is not connected to a mailing list yet.' },
+    { th: 'ติดตาม', en: 'Subscribe' },
+    { th: 'แบบฟอร์มตัวอย่าง ยังไม่ได้เชื่อมต่อระบบรับข่าวสาร', en: 'Demo form — not connected to a mailing list.' },
+    { th: 'เริ่มต้นใช้งาน AuraCSS', en: 'Get started with AuraCSS' },
+    { th: 'นำลิงก์ CSS ไปวางในแท็ก <head> ของเว็บคุณ', en: 'Add the CSS link to your website’s <head> tag.' },
+    { th: '⚡ เริ่มต้นใช้งาน AuraCSS', en: '⚡ Get started with AuraCSS' },
+    { th: 'นำลิงก์ CSS ไปวางในแท็ก', en: 'Add the CSS link to the' },
+    { th: 'ของเว็บคุณ', en: 'of your website.' },
+    { th: 'ปิด', en: 'Close' },
+    { th: 'ตั้งค่าธีม', en: 'Theme settings' },
+    { th: 'คัดลอกลงคลิปบอร์ดแล้ว!', en: 'Copied to clipboard!' },
+    { th: 'เลือกโหมดแสงที่ต้องการ ระบบจะจำค่าไว้ให้', en: 'Choose your preferred appearance. Your choice will be saved.' },
+    { th: 'ตามระบบ', en: 'System' },
+    { th: '💻 ตามระบบ', en: '💻 System' },
+    { th: 'คอมโพเนนต์ครบชุด พร้อมยกไปใช้งาน', en: 'A complete UI kit, ready to use' },
+    { th: 'ปรับแต่งง่ายผ่าน CSS Variables และคลาสสำเร็จรูป', en: 'Easy to customize with CSS variables and utility classes.' },
+    { th: 'ปุ่มและเฉดสี (Buttons & Ripple)', en: 'Buttons and colors (Buttons & Ripple)' },
+    { th: 'คลิกเพื่อสัมผัสเอฟเฟกต์ Ripple Effect เสมือนหยดน้ำกระจายตัว', en: 'Click to experience a ripple effect, like a drop of water spreading.' },
+    { th: 'ป้ายกำกับสถานะ (Badges)', en: 'Status badges' },
+    { th: 'ฟอร์มและอินพุตเรืองแสง (Forms)', en: 'Glowing forms and inputs' },
+    { th: 'โฟกัสแล้วมีแสง Glow นุ่มนวล สบายสายตา', en: 'A soft, comfortable glow appears on focus.' },
+    { th: 'อีเมลผู้ใช้งาน', en: 'Email address' },
+    { th: 'เลือกแผนที่ต้องการ', en: 'Choose a plan' },
+    { th: 'ยอดนิยม', en: 'Popular' },
+    { th: 'Pro Developer (ยอดนิยม)', en: 'Pro Developer (Popular)' },
+    { th: 'เปิดรับการแจ้งเตือน', en: 'Enable notifications' },
+    { th: 'ตัวเลือกเพิ่มเติม ▾', en: 'More options ▾' },
+    { th: 'อ่านคำถามที่พบบ่อย', en: 'Read the FAQ' },
+    { th: 'เมนูแบบโต้ตอบพร้อมใช้งาน', en: 'Interactive menu is ready to use.' },
+    { th: 'ทดสอบแจ้งเตือน', en: 'Test notification' },
+    { th: 'กำลังประมวลผลข้อมูล Real-time...', en: 'Processing data in real time...' },
+    { th: 'ตารางข้อมูลสไตล์กระจกฝ้า (Glass Table)', en: 'Glass-style data table' },
+    { th: 'จัดข้อมูลให้สวยงาม อ่านง่าย และเป็นระเบียบ', en: 'Present data beautifully, clearly, and neatly.' },
+    { th: 'สมาชิก', en: 'Member' },
+    { th: 'ตำแหน่ง', en: 'Role' },
+    { th: 'สถานะ', en: 'Status' },
+    { th: 'จัดการ', en: 'Actions' },
+    { th: 'แก้ไข', en: 'Edit' },
+    { th: 'กล่องแจ้งเตือน (Alerts)', en: 'Alerts' },
+    { th: 'ประมวลผล CSS สำเร็จเรียบร้อย', en: 'CSS processed successfully.' },
+    { th: 'ปิดการแจ้งเตือน', en: 'Dismiss alert' },
+    { th: 'มีการอัปเดตเวอร์ชันใหม่ 3.2.0', en: 'A new version is available: 3.2.0' },
+    { th: 'เกิดข้อผิดพลาดในการเชื่อมต่อ API', en: 'An error occurred while connecting to the API.' },
+    { th: 'ฟีเจอร์เด่น', en: 'Featured capabilities' },
+    { th: 'Grid 12 คอลัมน์', en: '12-column grid' },
+    { th: 'Utility นับพัน', en: 'Thousands of utilities' },
+    { th: 'เข้าถึงได้', en: 'Accessible' },
+    { th: '⚡ Grid 12 คอลัมน์', en: '⚡ 12-column grid' },
+    { th: '🎛 Utility นับพัน', en: '🎛 Thousands of utilities' },
+    { th: '♿ เข้าถึงได้', en: '♿ Accessible' },
+    { th: 'สี & เอฟเฟกต์', en: 'Color & effects' },
+    { th: 'คอมมูนิตี้', en: 'Community' },
+    { th: '📋 คัดลอก', en: '📋 Copy' },
+    { th: '🎨 ปุ่ม เฉดสี ขนาด และ Group', en: '🎨 Buttons, colors, sizes, and groups' },
+    { th: '📝 ฟอร์ม อินพุต และ Validation', en: '📝 Forms, inputs, and validation' },
+    { th: '📑 ตารางข้อมูลสไตล์กระจกฝ้า (Glass & Striped Table)', en: '📑 Glass and striped data table' },
+    { th: '🎨 ธีมและตัวแปรสี', en: '🎨 Themes and color variables' },
+    { th: 'กริดและเลย์เอาต์ ครบมือ', en: 'A complete grid and layout system' },
+    { th: 'พร้อม Row-Cols, Offset, Order และ Stack', en: 'with row columns, offsets, ordering, and stack utilities.' },
+    { th: '1 (ย้ายไปท้ายบน md+)', en: '1 (moves to the end at md and above)' },
+    { th: 'ตัวอักษร เฉดสี และแอนิเมชัน', en: 'Typography, colors, and animation' },
+    { th: 'ครบทั้ง Typography, Palette, Subtle Background, Glow และ Motion', en: 'Explore typography, palettes, subtle backgrounds, glow, and motion.' },
+    { th: 'ตัวอย่างการใช้', en: 'Usage example' },
+    { th: 'สำหรับตัดข้อความยาวเกิน 2', en: 'to truncate text longer than two' },
+    { th: 'บรรทัดให้จบด้วยจุดไขปลา (...) โดยอัตโนมัติ', en: 'lines with an ellipsis (...).' },
+    { th: 'เหมาะกับการ์ดบทความหรือสินค้าที่ต้องการความสูงเท่ากันทุกใบ', en: 'Ideal for article or product cards that need a consistent height.' },
+    { th: 'ครบทั้ง Typography, Palette, Subtle Background, Glow และ Motion Utilities', en: 'Explore typography, palettes, subtle backgrounds, glow, and motion utilities.' },
+    { th: 'สำหรับตัดข้อความยาวเกิน 2 บรรทัดให้จบด้วยจุดไข่ปลา (...) โดยอัตโนมัติ เหมาะกับการ์ดบทความหรือสินค้าที่ต้องการความสูงเท่ากันทุกใบ', en: 'Automatically truncate text longer than two lines with an ellipsis (...), ideal for article or product cards that need a consistent height.' },
+    { th: 'รองรับขนาด sm/lg, Input Group, Switch, Range Slider และสถานะ Valid/Invalid', en: 'Includes sm/lg sizes, input groups, switches, range sliders, and valid/invalid states.' },
+    { th: 'กด', en: 'Press' },
+    { th: 'ปุ่ม เฉดสี ขนาด และ Group', en: 'Buttons, colors, sizes, and groups' },
+    { th: 'คลิกเพื่อสัมผัสเอฟเฟกต์ Ripple และทดลองสถานะปุ่มทุกรูปแบบ', en: 'Click to experience the ripple effect and explore button states.' },
+    { th: 'ไอคอน', en: 'Icon' },
+    { th: 'กำลังโหลด', en: 'Loading' },
+    { th: 'กลุ่มปุ่ม', en: 'Button group' },
+    { th: 'ซ้าย', en: 'Left' },
+    { th: 'กลาง', en: 'Center' },
+    { th: 'ขวา', en: 'Right' },
+    { th: 'กลุ่มปุ่มแนวตั้ง', en: 'Vertical button group' },
+    { th: 'บน', en: 'Top' },
+    { th: 'ล่าง', en: 'Bottom' },
+    { th: 'ฟอร์ม อินพุต และ Validation', en: 'Forms, inputs, and validation' },
+    { th: 'รองรับขนาด sm/lg, Input Group, Switch, Range Slider และสถานะ', en: 'Includes sm/lg sizes, input groups, switches, range sliders, and validation states.' },
+    { th: 'อีเมล (Valid)', en: 'Email (valid)' },
+    { th: 'รูปแบบอีเมลถูกต้อง ✓', en: 'Email format is valid ✓' },
+    { th: 'รหัสผ่าน (Invalid)', en: 'Password (invalid)' },
+    { th: 'ต้องยาวอย่างน้อย 8 ตัวอักษร', en: 'Must be at least 8 characters long.' },
+    { th: 'ข้อความช่วยเหลือ (aura-form-text)', en: 'Help text (aura-form-text)' },
+    { th: 'Input เล็ก / ใหญ่', en: 'Small / large input' },
+    { th: 'ข้อความ (aura-textarea)', en: 'Message (aura-textarea)' },
+    { th: 'เล่าโปรเจกต์ของคุณ...', en: 'Tell us about your project...' },
+    { th: 'ความสว่างของแสง (aura-range)', en: 'Light intensity (aura-range)' },
+    { th: 'เปิดการแจ้งเตือน', en: 'Enable notifications' },
+    { th: 'Card Anatomy ครบส่วน', en: 'Complete card anatomy' },
+    { th: 'พร้อม', en: 'Ready' },
+    { th: 'อัปเดตเมื่อสักครู่', en: 'Updated just now' },
+    { th: 'ดูเพิ่ม', en: 'Learn more' },
+    { th: 'เมนูรายการพร้อมสถานะ Active / Disabled', en: 'Menu items with active and disabled states' },
+    { th: '⚡ ภาพรวมระบบ (Active)', en: '⚡ System overview (active)' },
+    { th: '🎨 ธีมและตัวแปรสี', en: '🎨 Themes and color variables' },
+    { th: '🔌 ปลั๊กอินเสริม', en: '🔌 Additional plugins' },
+    { th: '🔒 ตั้งค่าขั้นสูง (Disabled)', en: '🔒 Advanced settings (disabled)' },
+    { th: 'กล่องแจ้งเตือน Popover, Tooltip, Dropdown และ Collapse', en: 'Feedback with popovers, tooltips, dropdowns, and collapses' },
+    { th: 'ℹ ข้อมูล: รองรับระบบธีมอัตโนมัติ', en: 'ℹ Info: automatic theme support' },
+    { th: 'ทดสอบ Toast ทั้ง 4 ประเภท:', en: 'Try all four toast types:' },
+    { th: 'ข้อมูลทั่วไป', en: 'General information' },
+    { th: 'บันทึกข้อมูลแล้ว', en: 'Data saved' },
+    { th: 'พื้นที่ใกล้เต็ม', en: 'Storage is almost full' },
+    { th: 'ไม่สามารถเชื่อมต่อได้', en: 'Unable to connect' },
+    { th: 'คลิกเมนูสำเร็จ', en: 'Menu item clicked successfully' },
+    { th: 'ทดสอบคลิก', en: 'Test click' },
+    { th: 'กล่องข้อมูลลอยขึ้นมาเมื่อวางเมาส์หรือโฟกัส', en: 'A tooltip appears on hover or focus.' },
+    { th: 'เนื้อหาภายใน', en: 'Content inside' },
+    { th: 'ที่ย่อ-ขยายได้ด้วย', en: 'that can be collapsed with' },
+    { th: 'ใช้', en: 'Use' },
+    { th: 'หน้าหลัก', en: 'Home' },
+    { th: 'ตารางสมาชิก', en: 'Member table' },
+    { th: 'คอมโพเนนต์นำทางและไทม์ไลน์', en: 'Navigation and timeline components' },
+    { th: 'วิธีติดตั้ง (Modal ปกติ)', en: 'Installation guide (standard modal)' },
+    { th: 'ดูตัวอย่าง Modal ใหญ่', en: 'Preview large modal' },
+    { th: 'ตัวอย่าง Modal ขนาดใหญ่ (aura-modal-lg)', en: 'Large modal example (aura-modal-lg)' },
+    { th: 'คุณสามารถสลับคลาสเป็น', en: 'You can switch the class to' },
+    { th: 'หรือ', en: 'or' },
+    { th: 'ได้ทันที', en: 'at any time.' },
+    { th: 'ได้ทันที พร้อมรองรับการกด', en: 'at any time. Press' },
+    { th: 'เพื่อปิดและล็อก Focus อยู่ภายในกล่องอัตโนมัติ', en: 'to close and keep focus inside the dialog.' },
+    { th: 'ที่ย่อ-ขยายได้ด้วย CSS Grid Animation!', en: 'that can be collapsed with CSS Grid animation!' },
+    { th: 'และ', en: 'and' },
+    { th: '✓ ประมวลผล CSS สำเร็จเรียบร้อย', en: '✓ CSS processed successfully.' },
+    { th: '⚠ มีการอัปเดตเวอร์ชันใหม่ 3.2.0', en: '⚠ A new version is available: 3.2.0' },
+    { th: '✕ เกิดข้อผิดพลาดในการเชื่อมต่อ API', en: '✕ An error occurred while connecting to the API.' },
+    { th: 'พร้อมรองรับการกด', en: 'Press' },
+    { th: 'เพื่อปิดและล็อก Focus', en: 'to close and keep focus' },
+    { th: 'อยู่ภายในกล่องอัตโนมัติ', en: 'inside the dialog.' },
+    { th: 'ยกเลิก', en: 'Cancel' },
+    { th: 'ตกลง', en: 'Confirm' },
+  ];
+  const englishByThai = new Map(localizedMessages.map(({ th, en }) => [th, en]));
+  const thaiByEnglish = new Map(localizedMessages.map(({ th, en }) => [en, th]));
+  let currentLanguage = 'en';
   let generatedId = 0;
+  let initialized = false;
+
+  function t({ th, en }) {
+    if (typeof th !== 'string' || typeof en !== 'string') {
+      throw new TypeError('t expects an object with "th" and "en" strings.');
+    }
+    return currentLanguage === 'th' ? th : en;
+  }
+
+  function localizeText(text) {
+    const match = text.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!match) return text;
+    const content = match[2].replace(/\s+/g, ' ');
+    const thai = englishByThai.has(content) ? content : thaiByEnglish.get(content) || content;
+    const english = englishByThai.get(thai) || content;
+    return `${match[1]}${t({ th: thai, en: english })}${match[3]}`;
+  }
+
+  function translatePage() {
+    document.documentElement.lang = currentLanguage;
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+      node.nodeValue = localizeText(originalText.get(node));
+    }
+
+    const translatableAttributes = ['aria-label', 'placeholder', 'title', 'content', 'data-aura-tooltip'];
+    document.querySelectorAll('*').forEach(element => {
+      translatableAttributes.forEach(attribute => {
+        if (!element.hasAttribute(attribute)) return;
+        let originals = originalAttributes.get(element);
+        if (!originals) {
+          originals = new Map();
+          originalAttributes.set(element, originals);
+        }
+        if (!originals.has(attribute)) originals.set(attribute, element.getAttribute(attribute));
+        element.setAttribute(attribute, localizeText(originals.get(attribute)));
+      });
+    });
+
+    const languageButton = document.querySelector('[data-aura-language-toggle]');
+    if (languageButton) {
+      const targetLanguage = currentLanguage === 'en' ? 'th' : 'en';
+      languageButton.textContent = targetLanguage === 'th' ? 'ไทย' : 'English';
+      languageButton.setAttribute(
+        'aria-label',
+        targetLanguage === 'th' ? 'Switch language to Thai' : 'เปลี่ยนภาษาเป็นอังกฤษ'
+      );
+    }
+  }
+
+  function getSavedLanguage() {
+    try {
+      return global.localStorage.getItem('aura-language');
+    } catch (error) {
+      console.warn('AuraCSS could not read the saved language.', error);
+      return null;
+    }
+  }
 
   function createId(prefix) {
     let id;
@@ -18,6 +290,25 @@
     return Array.from(container.querySelectorAll(
       'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
     )).filter(element => !element.hidden && element.getAttribute('aria-hidden') !== 'true');
+  }
+
+  function trapFocus(container, event) {
+    const focusable = getFocusableElements(container);
+    if (!focusable.length) {
+      event.preventDefault();
+      if (!container.hasAttribute('tabindex')) container.setAttribute('tabindex', '-1');
+      container.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   function getToastContainer() {
@@ -92,6 +383,30 @@
   }
 
   const Aura = {
+    t,
+
+    setLanguage(language) {
+      if (!supportedLanguages.has(language)) {
+        throw new TypeError('Aura.setLanguage expects "en" or "th".');
+      }
+      currentLanguage = language;
+      translatePage();
+      try {
+        global.localStorage.setItem('aura-language', language);
+      } catch (error) {
+        console.warn('AuraCSS could not save the selected language.', error);
+      }
+      return currentLanguage;
+    },
+
+    getLanguage() {
+      return currentLanguage;
+    },
+
+    toggleLanguage() {
+      return Aura.setLanguage(currentLanguage === 'en' ? 'th' : 'en');
+    },
+
     toast({ title = 'Notification', message = '', type = 'info', duration = 3000 } = {}) {
       const toastType = allowedToastTypes.has(type) ? type : 'info';
       const toast = document.createElement('div');
@@ -102,9 +417,9 @@
 
       toast.className = `aura-toast toast-${toastType}`;
       heading.className = 'aura-toast-title';
-      heading.textContent = String(title);
+      heading.textContent = localizeText(String(title));
       detail.className = 'aura-toast-message';
-      detail.textContent = String(message);
+      detail.textContent = localizeText(String(message));
       closeButton.type = 'button';
       closeButton.className = 'aura-toast-close';
       closeButton.setAttribute('aria-label', 'Close notification');
@@ -217,6 +532,14 @@
     },
 
     init() {
+      if (initialized) return;
+      const savedLanguage = getSavedLanguage();
+      currentLanguage = supportedLanguages.has(savedLanguage) ? savedLanguage : 'en';
+      translatePage();
+      document.querySelectorAll('[data-aura-language-toggle]').forEach(button => {
+        button.addEventListener('click', Aura.toggleLanguage);
+      });
+
       const savedTheme = getSavedTheme();
       if (savedTheme === 'dark' || savedTheme === 'light' || savedTheme === 'system') {
         document.documentElement.setAttribute('data-aura-theme', savedTheme);
@@ -316,26 +639,14 @@
           }
         }
 
-        // Trap Focus สำหรับ Modal
+        // Keep keyboard focus within the active dialog or offcanvas.
         const openModal = document.querySelector('.aura-modal-backdrop.active');
         if (openModal && event.key === 'Tab') {
           const dialog = openModal.querySelector('[role="dialog"]') || openModal;
-          const focusable = getFocusableElements(dialog);
-          if (!focusable.length) {
-            event.preventDefault();
-            if (!dialog.hasAttribute('tabindex')) dialog.setAttribute('tabindex', '-1');
-            dialog.focus();
-            return;
-          }
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
-          if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
-            event.preventDefault();
-            last.focus();
-          } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
-            event.preventDefault();
-            first.focus();
-          }
+          trapFocus(dialog, event);
+        } else if (event.key === 'Tab') {
+          const openOffcanvas = document.querySelector('.aura-offcanvas.show');
+          if (openOffcanvas) trapFocus(openOffcanvas, event);
         }
       });
 
@@ -589,12 +900,16 @@
         if (!Number.isFinite(target)) {
           throw new TypeError('data-aura-counter must contain a finite number.');
         }
+        const formatter = new Intl.NumberFormat();
+        if (global.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          counter.textContent = formatter.format(target);
+          return;
+        }
         const configuredDuration = Number(counter.getAttribute('data-aura-duration'));
         const duration = Number.isFinite(configuredDuration) && configuredDuration > 0
           ? configuredDuration
           : 1200;
         const startTime = global.performance.now();
-        const formatter = new Intl.NumberFormat();
         const update = now => {
           const progress = Math.min((now - startTime) / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
@@ -655,8 +970,11 @@
       } else {
         revealItems.forEach(item => item.classList.add('is-visible'));
       }
+      initialized = true;
     }
   };
+
+  global.t = t;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', Aura.init, { once: true });

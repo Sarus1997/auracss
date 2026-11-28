@@ -63,6 +63,20 @@ Themes are controlled by `data-aura-theme="dark|light|system"` on the root eleme
 
 The selected theme is persisted in local storage when available. `Aura.getTheme()` returns the active setting.
 
+## Language selection
+
+The showcase defaults to English. Add `data-aura-language-toggle` to a button to let visitors switch between English and Thai; the selection is saved in local storage.
+
+```html
+<button type="button" data-aura-language-toggle>ไทย</button>
+```
+
+Use `Aura.setLanguage('th')`, `Aura.setLanguage('en')`, or `Aura.toggleLanguage()` to change the language programmatically. `Aura.getLanguage()` returns the active language. The global `t` helper selects a string for the current language:
+
+```js
+t({ th: 'ยินดีต้อนรับ', en: 'Welcome' });
+```
+
 ## Components
 
 ### Buttons, forms, and feedback

@@ -1,14 +1,18 @@
 <!doctype html>
-<html lang="th" data-aura-theme="dark">
+<html lang="en" data-aura-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AuraCSS — Ambient UI Framework</title>
     <meta
       name="description"
-      content="เฟรมเวิร์ก CSS ที่ให้แสง กระจกฝ้า และการเคลื่อนไหวมาพร้อมกริดและยูทิลิตี้ครบแบบ Bootstrap"
+      content="A CSS framework featuring ambient lighting, glass effects, motion, a responsive grid, and Bootstrap-style utilities."
     />
-    <link rel="icon" type="image/svg+xml" href="public/images/logo/aura_css_logo.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="public/images/logo/aura_css_logo.svg"
+    />
     <link rel="stylesheet" href="dist/aura.css" />
     <link rel="stylesheet" href="src/pages/showcase.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,163 +23,182 @@
     />
   </head>
   <body class="showcase-page aura-bg-grid">
-    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+    <a class="skip-link aura-sr-only-focusable" href="#main-content"
+      >ข้ามไปยังเนื้อหาหลัก</a
+    >
+
+    <!-- NAVBAR -->
     <nav class="aura-navbar" aria-label="เมนูหลัก">
-  <a href="#" class="aura-nav-brand" aria-label="AuraCSS home">
-    <img
-      class="aura-brand-logo"
-      src="public/images/logo/aura_css_logo_animated.svg"
-      alt=""
-    />
-    <span>AURA<span class="aura-text-gradient">CSS</span></span>
-    <span class="aura-badge aura-badge-cyber nav-version">v3.2.0</span>
-  </a>
-  <ul class="aura-nav-menu" id="primary-navigation">
-    <li><a href="#features">ฟีเจอร์</a></li>
-    <li><a href="#bento">Bento</a></li>
-    <li><a href="#system">ระบบ Grid</a></li>
-    <li><a href="#kit">คอมโพเนนต์</a></li>
-    <li>
+      <a href="#" class="aura-nav-brand" aria-label="AuraCSS home">
+        <img
+          class="aura-brand-logo"
+          src="public/images/logo/aura_css_logo_animated.svg"
+          alt=""
+        />
+        <span>AURA<span class="aura-text-gradient">CSS</span></span>
+        <span class="aura-badge aura-badge-cyber nav-version">v3.2.0</span>
+      </a>
+      <ul class="aura-nav-menu" id="primary-navigation">
+        <li><a href="#features">ฟีเจอร์</a></li>
+        <li><a href="#bento">Bento</a></li>
+        <li><a href="#system">ระบบ Grid</a></li>
+        <li><a href="#typography-fx">สี &amp; เอฟเฟกต์</a></li>
+        <li><a href="#components">คอมโพเนนต์</a></li>
+        <li>
+          <button
+            class="aura-btn aura-btn-glass aura-btn-sm aura-btn-pill"
+            type="button"
+            data-aura-language-toggle
+            aria-label="Switch language to Thai"
+          >
+            ไทย
+          </button>
+        </li>
+        <li>
+          <button
+            class="aura-btn aura-btn-glass aura-btn-sm aura-btn-pill"
+            type="button"
+            onclick="Aura.toggleTheme()"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.4 8.4 0 1 0 20.2 15.4Z"
+              />
+            </svg>
+            สลับธีม
+          </button>
+        </li>
+      </ul>
       <button
-        class="aura-btn aura-btn-glass aura-btn-sm aura-btn-pill"
+        class="aura-burger"
         type="button"
-        onclick="Aura.toggleTheme()"
+        aria-label="เปิดหรือปิดเมนูนำทาง"
+        aria-controls="primary-navigation"
+        aria-expanded="false"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.4 8.4 0 1 0 20.2 15.4Z"
-          />
+          <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
-        สลับธีม
       </button>
-    </li>
-  </ul>
-  <button
-    class="aura-burger"
-    type="button"
-    aria-label="เปิดหรือปิดเมนูนำทาง"
-    aria-controls="primary-navigation"
-    aria-expanded="false"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
-  </button>
-</nav>
+    </nav>
 
     <main id="main-content">
+      <!-- HERO -->
       <header class="hero-section">
-  <div class="aura-container hero-layout">
-    <div class="hero-copy">
-      <h1 class="hero-title">
-        เว็บที่มี<br />
-        <span>แสงและมิติ</span><br />ในตัว
-      </h1>
-      <p class="aura-muted hero-description">
-        กริด 12 คอลัมน์และยูทิลิตี้ครบแบบ Bootstrap พร้อมสปอตไลท์ ลำแสงหมุนวน
-        กระจกฝ้า และแอนิเมชันที่ใส่ได้ด้วยคลาสเดียว
-      </p>
-      <div class="hero-actions">
-        <a
-          href="#system"
-          class="aura-btn aura-btn-cosmic aura-btn-lg aura-btn-pill"
-        >
-          เริ่มใช้งาน
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 12h14m-6-6 6 6-6 6" />
-          </svg>
-        </a>
-        <button
-          class="aura-btn aura-btn-glass aura-btn-lg aura-btn-pill"
-          type="button"
-          onclick="
-            Aura.toast({
-              title: 'AuraCSS',
-              message: 'พร้อมใช้งานแล้ว ลองสลับธีมดูได้เลย',
-              type: 'success',
-            })
-          "
-        >
-          ลองแจ้งเตือน
-        </button>
-      </div>
-      <div class="hero-proof">
-        <span class="hero-proof-dot" aria-hidden="true"></span>
-        Pure CSS <span aria-hidden="true">·</span> Vanilla JS
-        <span aria-hidden="true">·</span> ไม่มี dependency
-      </div>
-    </div>
-
-    <div class="hero-stage" data-aura-pointer-shift aria-hidden="true">
-      <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
-      <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
-      <div class="hero-window aura-glass-strong">
-        <div class="hero-window-bar">
-          <div class="hero-window-lights" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="hero-window-title">AURA / PLAYGROUND</span>
-          <span class="hero-window-status">
-            <span aria-hidden="true"></span> PREVIEW
-          </span>
-        </div>
-        <div class="hero-window-body">
-          <div class="hero-preview-label">
-            AMBIENT LIGHTING <span>01 — 03</span>
-          </div>
-          <div class="hero-preview">
-            <div class="hero-preview-glow" aria-hidden="true"></div>
-            <div class="hero-preview-content">
-              <span class="hero-preview-chip">AURA / EFFECTS</span>
-              <h2>Light that<br /><span>feels alive.</span></h2>
-              <p>Move your cursor.<br />Let the interface respond.</p>
-              <div class="hero-preview-action">
-                <span>Explore effects</span>
+        <div class="aura-container hero-layout">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              เว็บที่มี<br />
+              <span>แสงและมิติ</span><br />ในตัว
+            </h1>
+            <p class="aura-muted hero-description">
+              กริด 12 คอลัมน์และยูทิลิตี้ครบแบบ Bootstrap พร้อมสปอตไลท์
+              ลำแสงหมุนวน กระจกฝ้า และแอนิเมชันที่ใส่ได้ด้วยคลาสเดียว
+            </p>
+            <div class="hero-actions">
+              <a
+                href="#system"
+                class="aura-btn aura-btn-cosmic aura-btn-lg aura-btn-pill"
+              >
+                เริ่มใช้งาน
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12h14m-6-6 6 6-6 6" />
                 </svg>
+              </a>
+              <button
+                class="aura-btn aura-btn-glass aura-btn-lg aura-btn-pill"
+                type="button"
+                onclick="
+                  Aura.toast({
+                    title: 'AuraCSS',
+                    message: 'พร้อมใช้งานแล้ว ลองสลับธีมดูได้เลย',
+                    type: 'success',
+                  })
+                "
+              >
+                ลองแจ้งเตือน
+              </button>
+            </div>
+            <div class="hero-proof">
+              <span class="hero-proof-dot" aria-hidden="true"></span>
+              Pure CSS <span aria-hidden="true">·</span> Vanilla JS
+              <span aria-hidden="true">·</span> ไม่มี dependency
+            </div>
+          </div>
+
+          <div class="hero-stage" data-aura-pointer-shift aria-hidden="true">
+            <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+            <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+            <div class="hero-window aura-glass-strong">
+              <div class="hero-window-bar">
+                <div class="hero-window-lights" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="hero-window-title">AURA / PLAYGROUND</span>
+                <span class="hero-window-status">
+                  <span aria-hidden="true"></span> PREVIEW
+                </span>
+              </div>
+              <div class="hero-window-body">
+                <div class="hero-preview-label">
+                  AMBIENT LIGHTING <span>01 — 03</span>
+                </div>
+                <div class="hero-preview">
+                  <div class="hero-preview-glow" aria-hidden="true"></div>
+                  <div class="hero-preview-content">
+                    <span class="hero-preview-chip">AURA / EFFECTS</span>
+                    <h2>Light that<br /><span>feels alive.</span></h2>
+                    <p>Move your cursor.<br />Let the interface respond.</p>
+                    <div class="hero-preview-action">
+                      <span>Explore effects</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="hero-preview-orb" aria-hidden="true"></div>
+                  <div class="hero-preview-ring" aria-hidden="true"></div>
+                </div>
+                <div class="hero-window-footer">
+                  <div>
+                    <span class="hero-footer-label">CURRENT THEME</span>
+                    <strong
+                      ><span aria-hidden="true"></span> Cosmic Aurora</strong
+                    >
+                  </div>
+                  <div class="hero-swatches" aria-label="สีตัวอย่าง">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="hero-preview-orb" aria-hidden="true"></div>
-            <div class="hero-preview-ring" aria-hidden="true"></div>
-          </div>
-          <div class="hero-window-footer">
-            <div>
-              <span class="hero-footer-label">CURRENT THEME</span>
-              <strong><span aria-hidden="true"></span> Cosmic Aurora</strong>
+            <div class="hero-float-tag hero-float-tag-top">
+              <span class="hero-float-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"
+                  />
+                </svg>
+              </span>
+              <span
+                ><strong>One class.</strong
+                ><small>Infinite atmosphere.</small></span
+              >
             </div>
-            <div class="hero-swatches" aria-label="สีตัวอย่าง">
-              <span></span><span></span><span></span><span></span>
+            <div class="hero-float-tag hero-float-tag-bottom">
+              <span class="hero-float-pulse" aria-hidden="true"></span>
+              <span
+                ><strong>12-column grid</strong
+                ><small>Responsive by design</small></span
+              >
             </div>
           </div>
         </div>
-      </div>
-      <div class="hero-float-tag hero-float-tag-top">
-        <span class="hero-float-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"
-            />
-          </svg>
-        </span>
-        <span
-          ><strong>One class.</strong><small>Infinite atmosphere.</small></span
-        >
-      </div>
-      <div class="hero-float-tag hero-float-tag-bottom">
-        <span class="hero-float-pulse" aria-hidden="true"></span>
-        <span
-          ><strong>12-column grid</strong
-          ><small>Responsive by design</small></span
-        >
-      </div>
-    </div>
-  </div>
-  <div class="hero-scroll-cue" aria-hidden="true">
-    <span></span>
-    SCROLL TO EXPLORE
-  </div>
-</header>
+        <div class="hero-scroll-cue" aria-hidden="true">
+          <span></span>
+          SCROLL TO EXPLORE
+        </div>
+      </header>
 
       <!-- MARQUEE -->
       <section
@@ -184,34 +207,36 @@
       >
         <div class="aura-marquee">
           <div class="aura-marquee-track">
-            <span class="aura-chip feature-chip">⚡ Grid 12 คอลัมน์</span
-            ><span class="aura-chip feature-chip">🎛 Utility นับพัน</span>
-            <span class="aura-chip feature-chip">🔦 Spotlight</span
-            ><span class="aura-chip feature-chip">🌀 Border Beam</span>
-            <span class="aura-chip feature-chip">🪟 Glassmorphism</span
-            ><span class="aura-chip feature-chip">🌌 Aurora</span>
-            <span class="aura-chip feature-chip">♿ เข้าถึงได้</span
-            ><span class="aura-chip feature-chip"
-              >🌓 Dark / Light / System</span
-            >
+            <span class="aura-chip feature-chip">⚡ Grid 12 คอลัมน์</span>
+            <span class="aura-chip feature-chip">🎛 Utility นับพัน</span>
+            <span class="aura-chip feature-chip">🔦 Spotlight</span>
+            <span class="aura-chip feature-chip">🌀 Border Beam</span>
+            <span class="aura-chip feature-chip">🪟 Glassmorphism</span>
+            <span class="aura-chip feature-chip">🌌 Aurora</span>
+            <span class="aura-chip feature-chip">♿ เข้าถึงได้</span>
+            <span class="aura-chip feature-chip">🌓 Dark / Light / System</span>
             <span class="aura-chip feature-chip" aria-hidden="true"
               >⚡ Grid 12 คอลัมน์</span
-            ><span class="aura-chip feature-chip" aria-hidden="true"
+            >
+            <span class="aura-chip feature-chip" aria-hidden="true"
               >🎛 Utility นับพัน</span
             >
             <span class="aura-chip feature-chip" aria-hidden="true"
               >🔦 Spotlight</span
-            ><span class="aura-chip feature-chip" aria-hidden="true"
+            >
+            <span class="aura-chip feature-chip" aria-hidden="true"
               >🌀 Border Beam</span
             >
             <span class="aura-chip feature-chip" aria-hidden="true"
               >🪟 Glassmorphism</span
-            ><span class="aura-chip feature-chip" aria-hidden="true"
+            >
+            <span class="aura-chip feature-chip" aria-hidden="true"
               >🌌 Aurora</span
             >
             <span class="aura-chip feature-chip" aria-hidden="true"
               >♿ เข้าถึงได้</span
-            ><span class="aura-chip feature-chip" aria-hidden="true"
+            >
+            <span class="aura-chip feature-chip" aria-hidden="true"
               >🌓 Dark / Light / System</span
             >
           </div>
@@ -219,13 +244,14 @@
       </section>
 
       <div class="aura-container">
-
-      <div class="aura-container">
-        <!-- STATS -->
+        <!-- STATS + SCROLL REVEAL -->
         <section id="features" class="aura-my-8">
           <div class="aura-row aura-g-4">
             <div class="col-6 col-lg-3">
-              <div class="aura-card aura-text-center" data-aura-tilt>
+              <div
+                class="aura-card aura-text-center aura-reveal"
+                data-aura-tilt
+              >
                 <div class="big-num aura-text-aurora" data-aura-counter="1400">
                   0
                 </div>
@@ -233,7 +259,10 @@
               </div>
             </div>
             <div class="col-6 col-lg-3">
-              <div class="aura-card aura-text-center" data-aura-tilt>
+              <div
+                class="aura-card aura-text-center aura-reveal"
+                data-aura-tilt
+              >
                 <div class="big-num aura-text-cyber" data-aura-counter="12">
                   0
                 </div>
@@ -241,7 +270,10 @@
               </div>
             </div>
             <div class="col-6 col-lg-3">
-              <div class="aura-card aura-text-center" data-aura-tilt>
+              <div
+                class="aura-card aura-text-center aura-reveal"
+                data-aura-tilt
+              >
                 <div class="big-num aura-text-emerald" data-aura-counter="6">
                   0
                 </div>
@@ -249,7 +281,10 @@
               </div>
             </div>
             <div class="col-6 col-lg-3">
-              <div class="aura-card aura-text-center" data-aura-tilt>
+              <div
+                class="aura-card aura-text-center aura-reveal"
+                data-aura-tilt
+              >
                 <div class="big-num aura-text-sunset" data-aura-counter="0">
                   0
                 </div>
@@ -261,7 +296,7 @@
 
         <!-- BENTO -->
         <section id="bento" class="aura-my-8">
-          <div class="aura-text-center aura-mb-7">
+          <div class="aura-text-center aura-mb-7 aura-reveal">
             <span class="aura-badge aura-badge-cyber">Bento Showcase</span>
             <h2 class="section-title aura-mt-3">แสงตอบสนองทุกการขยับ</h2>
             <p class="aura-muted">เลื่อนเมาส์ผ่านการ์ดเพื่อดูแสงและมิติ</p>
@@ -269,13 +304,8 @@
           <div class="aura-row aura-g-4">
             <div class="col-12 col-lg-8">
               <div
-                class="aura-card-spotlight aura-h-100"
-                style="
-                  min-height: 300px;
-                  display: flex;
-                  flex-direction: column;
-                  justify-content: space-between;
-                "
+                class="aura-card-spotlight aura-h-100 aura-d-flex aura-flex-column aura-justify-content-between"
+                style="min-height: 300px"
               >
                 <div>
                   <span class="aura-badge aura-badge-emerald"
@@ -284,10 +314,7 @@
                   <h3 class="aura-fs-3xl aura-mt-4 aura-mb-2">
                     🔦 Radial Spotlight
                   </h3>
-                  <p
-                    class="aura-muted"
-                    style="max-width: 520px; line-height: 1.7"
-                  >
+                  <p class="aura-muted aura-lh-base" style="max-width: 520px">
                     แสงไล่ตามพิกัดเมาส์จริงบนการ์ด
                     ใช้ได้ด้วยคลาสเดียวและไม่ต้องใช้ไลบรารีเสริม
                   </p>
@@ -385,52 +412,99 @@
           </div>
         </section>
 
-        <!-- GRID SYSTEM -->
+        <!-- GRID SYSTEM & LAYOUT UTILITIES -->
         <section id="system" class="aura-my-8">
-          <div class="aura-text-center aura-mb-7">
+          <div class="aura-text-center aura-mb-7 aura-reveal">
             <span class="aura-badge aura-badge-emerald"
               >Bootstrap-style System</span
             >
-            <h2 class="section-title aura-mt-3">กริดและยูทิลิตี้ ครบมือ</h2>
+            <h2 class="section-title aura-mt-3">กริดและเลย์เอาต์ ครบมือ</h2>
             <p class="aura-muted">
-              ย่อหน้าต่างให้เห็นการเรียงตัวใหม่ตาม breakpoint
+              ย่อหน้าต่างให้เห็นการเรียงตัวใหม่ตาม breakpoint พร้อม Row-Cols,
+              Offset, Order และ Stack
             </p>
           </div>
 
           <div class="aura-row aura-g-5 aura-align-items-start">
             <div class="col-12 col-lg-6">
-              <div class="aura-card">
-                <h3 class="aura-fs-xl aura-mb-4">
-                  Live Grid: <code>col-12 col-md-6 col-xl-3</code>
-                </h3>
-                <div class="aura-row aura-g-2">
-                  <div class="col-12 col-md-6 col-xl-3">
-                    <div class="demo-cell">1</div>
-                  </div>
-                  <div class="col-12 col-md-6 col-xl-3">
-                    <div class="demo-cell">2</div>
-                  </div>
-                  <div class="col-12 col-md-6 col-xl-3">
-                    <div class="demo-cell">3</div>
-                  </div>
-                  <div class="col-12 col-md-6 col-xl-3">
-                    <div class="demo-cell">4</div>
+              <div class="aura-card aura-stack">
+                <div>
+                  <h3 class="aura-fs-xl aura-mb-3">
+                    Live Grid: <code>col-12 col-md-6 col-xl-3</code>
+                  </h3>
+                  <div class="aura-row aura-g-2">
+                    <div class="col-12 col-md-6 col-xl-3">
+                      <div class="demo-cell">1</div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3">
+                      <div class="demo-cell">2</div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3">
+                      <div class="demo-cell">3</div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-3">
+                      <div class="demo-cell">4</div>
+                    </div>
                   </div>
                 </div>
-                <div class="aura-hr"></div>
-                <p class="aura-muted aura-fs-sm aura-mb-0">
-                  <span class="aura-d-md-none"
-                    >กำลังแสดง: มือถือ (1 คอลัมน์)</span
+
+                <div>
+                  <h4 class="aura-fs-sm aura-muted aura-mb-2">
+                    Row Columns (<code>aura-row-cols-2 aura-row-cols-md-4</code
+                    >)
+                  </h4>
+                  <div
+                    class="aura-row aura-g-2 aura-row-cols-2 aura-row-cols-md-4"
                   >
-                  <span class="aura-d-none aura-d-md-inline aura-d-xl-none"
-                    >กำลังแสดง: แท็บเล็ต (2 คอลัมน์)</span
-                  >
-                  <span class="aura-d-none aura-d-xl-inline"
-                    >กำลังแสดง: เดสก์ท็อป (4 คอลัมน์)</span
-                  >
-                </p>
+                    <div><div class="demo-cell">A</div></div>
+                    <div><div class="demo-cell">B</div></div>
+                    <div><div class="demo-cell">C</div></div>
+                    <div><div class="demo-cell">D</div></div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="aura-fs-sm aura-muted aura-mb-2">
+                    Order &amp; Offset (<code>aura-order-md-last</code>,
+                    <code>offset-md-2</code>)
+                  </h4>
+                  <div class="aura-row aura-g-2">
+                    <div class="col-5 aura-order-md-last">
+                      <div class="demo-cell">1 (ย้ายไปท้ายบน md+)</div>
+                    </div>
+                    <div class="col-5 offset-md-2">
+                      <div class="demo-cell">2 (offset-md-2)</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="aura-hr aura-my-1"></div>
+
+                <div
+                  class="aura-hstack aura-justify-content-between aura-flex-wrap"
+                >
+                  <span class="aura-muted aura-fs-sm">
+                    <span class="aura-d-md-none"
+                      >กำลังแสดง: มือถือ (1 คอลัมน์)</span
+                    >
+                    <span class="aura-d-none aura-d-md-inline aura-d-xl-none"
+                      >กำลังแสดง: แท็บเล็ต (2 คอลัมน์)</span
+                    >
+                    <span class="aura-d-none aura-d-xl-inline"
+                      >กำลังแสดง: เดสก์ท็อป (4 คอลัมน์)</span
+                    >
+                  </span>
+                  <div class="aura-hstack aura-gap-2 aura-fs-xs aura-muted">
+                    <span>hstack</span>
+                    <span class="aura-vr"></span>
+                    <span>vr</span>
+                    <span class="aura-vr"></span>
+                    <span>stack</span>
+                  </div>
+                </div>
               </div>
             </div>
+
             <div class="col-12 col-lg-6">
               <div class="aura-tabs" data-aura-tabs>
                 <button
@@ -492,182 +566,853 @@
           </div>
         </section>
 
-        <section id="components" style="margin: 6rem 0;">
-      <div style="text-align: center; margin-bottom: 3.5rem;">
-        <span class="aura-badge aura-badge-emerald">Complete UI Kit</span>
-        <h2 style="font-size: 2.2rem; margin-top: 0.5rem;">คอมโพเนนต์ครบชุด พร้อมยกไปใช้งาน</h2>
-        <p class="aura-muted">ปรับแต่งง่ายผ่าน CSS Variables และคลาสสำเร็จรูป</p>
-      </div>
+        <!-- TYPOGRAPHY, PALETTE & EFFECTS -->
+        <section id="typography-fx" class="aura-my-8">
+          <div class="aura-text-center aura-mb-7 aura-reveal">
+            <span class="aura-badge aura-badge-cosmic"
+              >Tokens &amp; Effects</span
+            >
+            <h2 class="section-title aura-mt-3">ตัวอักษร เฉดสี และแอนิเมชัน</h2>
+            <p class="aura-muted">
+              ครบทั้ง Typography, Palette, Subtle Background, Glow และ Motion
+              Utilities
+            </p>
+          </div>
 
-      <!-- Row: Buttons & Inputs -->
-      <div class="aura-row">
-        <!-- Buttons & Badges -->
-        <div class="col-6">
-          <div class="aura-card" style="height: 100%;">
-            <h3 style="margin-bottom: 0.5rem;">🎨 ปุ่มและเฉดสี (Buttons & Ripple)</h3>
-            <p class="aura-muted" style="font-size: 0.9rem; margin-bottom: 1.5rem;">คลิกเพื่อสัมผัสเอฟเฟกต์ Ripple
-              Effect เสมือนหยดน้ำกระจายตัว</p>
-
-            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem;">
-              <button class="aura-btn aura-btn-cosmic">Cosmic</button>
-              <button class="aura-btn aura-btn-cyber">Cyber Blue</button>
-              <button class="aura-btn aura-btn-emerald">Emerald</button>
-              <button class="aura-btn aura-btn-sunset">Sunset Glow</button>
-              <button class="aura-btn aura-btn-outline">Outline</button>
-              <button class="aura-btn aura-btn-glass">Glass</button>
+          <div class="aura-row aura-g-4">
+            <!-- Typography Showcase -->
+            <div class="col-12 col-lg-6">
+              <div class="aura-card aura-h-100 aura-stack">
+                <div class="aura-title-hero aura-text-gradient-aurora">
+                  Hero Title
+                </div>
+                <div class="aura-title-md aura-text-glow">
+                  Title Medium + Text Glow
+                </div>
+                <div class="aura-fs-2xl aura-fw-extrabold aura-text-shine">
+                  Text Shine Animation
+                </div>
+                <p class="aura-muted aura-line-clamp-2 aura-mb-0">
+                  ตัวอย่างการใช้
+                  <code>aura-line-clamp-2</code> สำหรับตัดข้อความยาวเกิน 2
+                  บรรทัดให้จบด้วยจุดไข่ปลา (...) โดยอัตโนมัติ
+                  เหมาะกับการ์ดบทความหรือสินค้าที่ต้องการความสูงเท่ากันทุกใบ
+                </p>
+                <div class="aura-hstack aura-flex-wrap aura-gap-3">
+                  <a
+                    href="#typography-fx"
+                    class="aura-hover-underline aura-text-cyber aura-text-decoration-none"
+                    >Hover Underline Link</a
+                  >
+                  <span class="aura-vr"></span>
+                  <span class="aura-fs-sm"
+                    >กด <kbd class="aura-kbd">Ctrl</kbd> +
+                    <kbd class="aura-kbd">K</kbd></span
+                  >
+                  <span class="aura-vr"></span>
+                  <code class="aura-font-mono aura-fs-xs">aura-font-mono</code>
+                </div>
+              </div>
             </div>
 
-            <h4 style="margin-bottom: 0.75rem;">🏷️ ป้ายกำกับสถานะ (Badges)</h4>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-              <span class="aura-badge aura-badge-cosmic">Cosmic Tag</span>
-              <span class="aura-badge aura-badge-cyber">Cyber Tag</span>
-              <span class="aura-badge aura-badge-emerald">Active</span>
-              <span class="aura-badge aura-badge-sunset">Pending</span>
+            <!-- Palette, Glow & Animations -->
+            <div class="col-12 col-lg-6">
+              <div class="aura-card aura-h-100 aura-stack">
+                <div>
+                  <h4 class="aura-fs-sm aura-muted aura-mb-3">
+                    Color Palette &amp; Subtle Badges
+                  </h4>
+                  <div class="aura-d-flex aura-flex-wrap aura-gap-2">
+                    <span
+                      class="aura-px-3 aura-py-1 aura-rounded-pill aura-fs-xs aura-fw-semibold aura-bg-cosmic-subtle aura-text-cosmic aura-border aura-border-cosmic"
+                      >Cosmic</span
+                    >
+                    <span
+                      class="aura-px-3 aura-py-1 aura-rounded-pill aura-fs-xs aura-fw-semibold aura-bg-violet-subtle aura-text-violet aura-border aura-border-violet"
+                      >Violet</span
+                    >
+                    <span
+                      class="aura-px-3 aura-py-1 aura-rounded-pill aura-fs-xs aura-fw-semibold aura-bg-cyber-subtle aura-text-cyber aura-border aura-border-cyber"
+                      >Cyber</span
+                    >
+                    <span
+                      class="aura-px-3 aura-py-1 aura-rounded-pill aura-fs-xs aura-fw-semibold aura-bg-emerald-subtle aura-text-emerald aura-border aura-border-emerald"
+                      >Emerald</span
+                    >
+                    <span
+                      class="aura-px-3 aura-py-1 aura-rounded-pill aura-fs-xs aura-fw-semibold aura-bg-sunset-subtle aura-text-sunset aura-border aura-border-sunset"
+                      >Sunset</span
+                    >
+                    <span
+                      class="aura-px-3 aura-py-1 aura-rounded-pill aura-fs-xs aura-fw-semibold aura-bg-amber-subtle aura-text-amber aura-border aura-border-amber"
+                      >Amber</span
+                    >
+                    <span
+                      class="aura-px-3 aura-py-1 aura-rounded-pill aura-fs-xs aura-fw-semibold aura-bg-rose-subtle aura-text-rose aura-border aura-border-rose"
+                      >Rose</span
+                    >
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="aura-fs-sm aura-muted aura-mb-3">
+                    Gradients &amp; Glow Effects
+                  </h4>
+                  <div
+                    class="aura-row aura-g-3 aura-row-cols-2 aura-row-cols-sm-4"
+                  >
+                    <div>
+                      <div
+                        class="aura-p-3 aura-rounded-3 aura-text-center aura-fs-xs aura-fw-bold aura-bg-grad-cosmic aura-glow-cosmic aura-hover-scale"
+                        style="color: #fff"
+                      >
+                        Cosmic
+                      </div>
+                    </div>
+                    <div>
+                      <div
+                        class="aura-p-3 aura-rounded-3 aura-text-center aura-fs-xs aura-fw-bold aura-bg-grad-cyber aura-glow-cyber aura-hover-scale"
+                        style="color: #082f49"
+                      >
+                        Cyber
+                      </div>
+                    </div>
+                    <div>
+                      <div
+                        class="aura-p-3 aura-rounded-3 aura-text-center aura-fs-xs aura-fw-bold aura-bg-grad-emerald aura-glow-emerald aura-hover-scale"
+                        style="color: #052e24"
+                      >
+                        Emerald
+                      </div>
+                    </div>
+                    <div>
+                      <div
+                        class="aura-p-3 aura-rounded-3 aura-text-center aura-fs-xs aura-fw-bold aura-bg-grad-sunset aura-glow-sunset aura-hover-scale"
+                        style="color: #fff"
+                      >
+                        Sunset
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="aura-fs-sm aura-muted aura-mb-3">
+                    Motion Utilities
+                  </h4>
+                  <div
+                    class="aura-d-flex aura-align-items-center aura-gap-5 aura-flex-wrap"
+                  >
+                    <span class="aura-chip aura-animate-pulse">● Pulse</span>
+                    <span class="aura-chip aura-animate-glow">✨ Glow</span>
+                    <span class="aura-chip"
+                      ><span class="aura-animate-spin aura-d-inline-block"
+                        >✳</span
+                      >
+                      Spin</span
+                    >
+                    <span class="aura-chip aura-animate-bounce">⬆ Bounce</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Forms & Controls -->
-        <div class="col-6">
-          <div class="aura-card" style="height: 100%;">
-            <h3 style="margin-bottom: 0.5rem;">📝 ฟอร์มและอินพุตเรืองแสง (Forms)</h3>
-            <p class="aura-muted" style="font-size: 0.9rem; margin-bottom: 1.5rem;">โฟกัสแล้วมีแสง Glow นุ่มนวล
-              สบายสายตา</p>
+        <!-- COMPLETE UI KIT -->
+        <section id="components" class="aura-my-8">
+          <div class="aura-text-center aura-mb-7 aura-reveal">
+            <span class="aura-badge aura-badge-emerald">Complete UI Kit</span>
+            <h2 class="section-title aura-mt-3">
+              คอมโพเนนต์ครบชุด พร้อมยกไปใช้งาน
+            </h2>
+            <p class="aura-muted">
+              ปรับแต่งง่ายผ่าน CSS Variables และคลาสสำเร็จรูป
+            </p>
+          </div>
 
-            <div style="display: flex; flex-direction: column; gap: 1rem;">
-              <div>
-                <label class="aura-label" for="demo-email">อีเมลผู้ใช้งาน</label>
-                <input class="aura-input" id="demo-email" type="email" placeholder="dev@auracss.com">
-              </div>
-
-              <div>
-                <label class="aura-label" for="demo-plan">เลือกแผนที่ต้องการ</label>
-                <select class="aura-select" id="demo-plan">
-                  <option>Pro Developer (ยอดนิยม)</option>
-                  <option>Starter Free</option>
-                  <option>Enterprise Architecture</option>
-                </select>
-              </div>
-
-              <label class="aura-switch">
-                <input type="checkbox" role="switch" checked>
-                <span class="aura-switch-track" aria-hidden="true"></span>
-                เปิดรับการแจ้งเตือน
-              </label>
-
-              <div class="aura-tabs" data-aura-tabs>
-                <button class="aura-tab" id="tab-utilities-button" type="button" data-aura-tab
-                  data-aura-target="#tab-utilities" aria-selected="true">Utilities</button>
-                <button class="aura-tab" id="tab-components-button" type="button" data-aura-tab
-                  data-aura-target="#tab-components" aria-selected="false">Components</button>
-              </div>
-                <div class="aura-tab-panel" id="tab-utilities" aria-labelledby="tab-utilities-button">
-                  <code class="aura-font-mono">aura-d-flex · aura-gap-4 · aura-p-4</code>
+          <!-- Row 1: Buttons, Badges, Avatars & Card Structure -->
+          <div class="aura-row aura-g-4">
+            <div class="col-12 col-lg-6">
+              <div class="aura-card aura-h-100 aura-stack">
+                <div>
+                  <h3 class="aura-card-title">🎨 ปุ่ม เฉดสี ขนาด และ Group</h3>
+                  <p class="aura-card-text aura-fs-sm">
+                    คลิกเพื่อสัมผัสเอฟเฟกต์ Ripple และทดลองสถานะปุ่มทุกรูปแบบ
+                  </p>
                 </div>
-                <div class="aura-tab-panel" id="tab-components" aria-labelledby="tab-components-button" hidden>
-                  <span class="aura-badge aura-badge-emerald">Responsive</span>
-                  <span class="aura-badge aura-badge-cyber">Accessible</span>
-                </div>
-              </div>
 
-              <div class="aura-dropdown">
-                <button class="aura-btn aura-btn-glass aura-btn-sm" type="button" data-aura-toggle="dropdown">
-                  ตัวเลือกเพิ่มเติม ▾
+                <div class="aura-d-flex aura-flex-wrap aura-gap-2">
+                  <button class="aura-btn aura-btn-cosmic" type="button">
+                    Cosmic
+                  </button>
+                  <button class="aura-btn aura-btn-cyber" type="button">
+                    Cyber
+                  </button>
+                  <button class="aura-btn aura-btn-emerald" type="button">
+                    Emerald
+                  </button>
+                  <button class="aura-btn aura-btn-sunset" type="button">
+                    Sunset
+                  </button>
+                  <button class="aura-btn aura-btn-secondary" type="button">
+                    Secondary
+                  </button>
+                  <button class="aura-btn aura-btn-success" type="button">
+                    Success
+                  </button>
+                  <button class="aura-btn aura-btn-warning" type="button">
+                    Warning
+                  </button>
+                  <button class="aura-btn aura-btn-danger" type="button">
+                    Danger
+                  </button>
+                  <button class="aura-btn aura-btn-outline" type="button">
+                    Outline
+                  </button>
+                  <button class="aura-btn aura-btn-glass" type="button">
+                    Glass
+                  </button>
+                  <button class="aura-btn aura-btn-link" type="button">
+                    Link Button
+                  </button>
+                </div>
+
+                <div
+                  class="aura-d-flex aura-align-items-center aura-flex-wrap aura-gap-2"
+                >
+                  <button
+                    class="aura-btn aura-btn-cosmic aura-btn-sm"
+                    type="button"
+                  >
+                    Small
+                  </button>
+                  <button class="aura-btn aura-btn-cosmic" type="button">
+                    Default
+                  </button>
+                  <button
+                    class="aura-btn aura-btn-cosmic aura-btn-lg"
+                    type="button"
+                  >
+                    Large
+                  </button>
+                  <button
+                    class="aura-btn aura-btn-glass aura-btn-icon aura-btn-pill"
+                    type="button"
+                    aria-label="ไอคอน"
+                  >
+                    ✦
+                  </button>
+                  <button
+                    class="aura-btn aura-btn-cosmic aura-btn-loading"
+                    type="button"
+                    aria-label="กำลังโหลด"
+                  >
+                    Loading
+                  </button>
+                  <button
+                    class="aura-btn aura-btn-outline"
+                    type="button"
+                    disabled
+                  >
+                    Disabled
+                  </button>
+                </div>
+
+                <div
+                  class="aura-d-flex aura-flex-wrap aura-gap-4 aura-align-items-center"
+                >
+                  <div
+                    class="aura-btn-group"
+                    role="group"
+                    aria-label="กลุ่มปุ่ม"
+                  >
+                    <button
+                      class="aura-btn aura-btn-glass aura-btn-sm"
+                      type="button"
+                    >
+                      ซ้าย
+                    </button>
+                    <button
+                      class="aura-btn aura-btn-cosmic aura-btn-sm"
+                      type="button"
+                    >
+                      กลาง
+                    </button>
+                    <button
+                      class="aura-btn aura-btn-glass aura-btn-sm"
+                      type="button"
+                    >
+                      ขวา
+                    </button>
+                  </div>
+                  <div
+                    class="aura-btn-group-vertical"
+                    role="group"
+                    aria-label="กลุ่มปุ่มแนวตั้ง"
+                  >
+                    <button
+                      class="aura-btn aura-btn-glass aura-btn-sm"
+                      type="button"
+                    >
+                      บน
+                    </button>
+                    <button
+                      class="aura-btn aura-btn-glass aura-btn-sm"
+                      type="button"
+                    >
+                      ล่าง
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  class="aura-btn aura-btn-glass aura-btn-block"
+                  type="button"
+                >
+                  Full Width Block Button (aura-btn-block)
                 </button>
-                <div class="aura-dropdown-menu">
-                  <a class="aura-dropdown-item" href="#faq">อ่านคำถามที่พบบ่อย</a>
-                  <button class="aura-dropdown-item" type="button"
-                    onclick="Aura.toast({ title: 'AuraCSS', message: 'เมนูแบบโต้ตอบพร้อมใช้งาน', type: 'success' })">
-                    ทดสอบแจ้งเตือน
+
+                <div class="aura-hr aura-my-1"></div>
+
+                <div>
+                  <h4 class="aura-fs-sm aura-mb-2">
+                    🏷️ Badges, Avatars &amp; Placeholder
+                  </h4>
+                  <div class="aura-d-flex aura-flex-wrap aura-gap-2 aura-mb-3">
+                    <span class="aura-badge aura-badge-cosmic">Cosmic</span>
+                    <span class="aura-badge aura-badge-cyber">Cyber</span>
+                    <span class="aura-badge aura-badge-emerald">Emerald</span>
+                    <span class="aura-badge aura-badge-sunset">Sunset</span>
+                    <span class="aura-badge aura-badge-info">Info</span>
+                    <span class="aura-badge aura-badge-success">Success</span>
+                    <span class="aura-badge aura-badge-warning">Warning</span>
+                    <span class="aura-badge aura-badge-danger">Danger</span>
+                    <span class="aura-badge aura-badge-outline">Outline</span>
+                  </div>
+                  <div
+                    class="aura-hstack aura-flex-wrap aura-justify-content-between"
+                  >
+                    <div class="aura-avatar-group">
+                      <div class="aura-avatar">A</div>
+                      <div
+                        class="aura-avatar"
+                        style="background: var(--grad-cyber)"
+                      >
+                        S
+                      </div>
+                      <div
+                        class="aura-avatar"
+                        style="background: var(--grad-emerald)"
+                      >
+                        M
+                      </div>
+                      <div
+                        class="aura-avatar"
+                        style="background: var(--grad-sunset)"
+                      >
+                        +5
+                      </div>
+                    </div>
+                    <span class="aura-placeholder aura-w-25"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 1 Col 2: Forms, Validation, Range & Controls -->
+            <div class="col-12 col-lg-6">
+              <div class="aura-card aura-h-100 aura-stack">
+                <div>
+                  <h3 class="aura-card-title">
+                    📝 ฟอร์ม อินพุต และ Validation
+                  </h3>
+                  <p class="aura-card-text aura-fs-sm">
+                    รองรับขนาด sm/lg, Input Group, Switch, Range Slider และสถานะ
+                    Valid/Invalid
+                  </p>
+                </div>
+
+                <div class="aura-row aura-g-3">
+                  <div class="col-12 col-sm-6">
+                    <label class="aura-label" for="demo-email"
+                      >อีเมล (Valid)</label
+                    >
+                    <input
+                      class="aura-input is-valid"
+                      id="demo-email"
+                      type="email"
+                      value="dev@auracss.com"
+                    />
+                    <div class="aura-valid-feedback">รูปแบบอีเมลถูกต้อง ✓</div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <label class="aura-label" for="demo-pass"
+                      >รหัสผ่าน (Invalid)</label
+                    >
+                    <input
+                      class="aura-input is-invalid"
+                      id="demo-pass"
+                      type="password"
+                      value="123"
+                    />
+                    <div class="aura-invalid-feedback">
+                      ต้องยาวอย่างน้อย 8 ตัวอักษร
+                    </div>
+                  </div>
+                </div>
+
+                <div class="aura-row aura-g-3">
+                  <div class="col-12 col-sm-6">
+                    <label class="aura-label" for="demo-plan"
+                      >Select Menu</label
+                    >
+                    <select class="aura-select" id="demo-plan">
+                      <option>Pro Developer (ยอดนิยม)</option>
+                      <option>Starter Free</option>
+                      <option>Enterprise Architecture</option>
+                    </select>
+                    <span class="aura-form-text"
+                      >ข้อความช่วยเหลือ (aura-form-text)</span
+                    >
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <label class="aura-label" for="demo-sm"
+                      >Input เล็ก / ใหญ่</label
+                    >
+                    <input
+                      class="aura-input aura-input-sm aura-mb-2"
+                      id="demo-sm"
+                      placeholder="aura-input-sm"
+                    />
+                    <input
+                      class="aura-input aura-input-lg"
+                      placeholder="aura-input-lg"
+                      aria-label="Input Large"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="aura-label" for="demo-bio"
+                    >ข้อความ (aura-textarea)</label
+                  >
+                  <textarea
+                    class="aura-textarea"
+                    id="demo-bio"
+                    style="min-height: 4.5rem"
+                    placeholder="เล่าโปรเจกต์ของคุณ..."
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label class="aura-label" for="demo-range"
+                    >ความสว่างของแสง (aura-range)</label
+                  >
+                  <input
+                    class="aura-range"
+                    id="demo-range"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="72"
+                  />
+                </div>
+
+                <div
+                  class="aura-hstack aura-flex-wrap aura-justify-content-between"
+                >
+                  <label class="aura-switch">
+                    <input type="checkbox" role="switch" checked />
+                    <span class="aura-switch-track" aria-hidden="true"></span>
+                    เปิดการแจ้งเตือน
+                  </label>
+
+                  <div class="aura-hstack aura-gap-3">
+                    <span class="aura-spinner" aria-label="กำลังโหลด"></span>
+                    <div class="aura-skeleton" style="width: 120px"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Card Anatomy, List Group & Media Ratio -->
+          <div class="aura-row aura-g-4 aura-mt-4">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div
+                class="aura-card aura-card-hover aura-card-glow aura-h-100 aura-d-flex aura-flex-column"
+              >
+                <div
+                  class="aura-card-header aura-d-flex aura-justify-content-between aura-align-items-center"
+                >
+                  <span class="aura-fw-semibold">Card Header</span>
+                  <span class="aura-badge aura-badge-cosmic">Card Glow</span>
+                </div>
+                <div
+                  class="aura-ratio aura-ratio-16x9 aura-rounded-3 aura-overflow-hidden aura-mb-4 aura-bg-grad-aurora aura-place-center"
+                >
+                  <span
+                    class="aura-fw-bold aura-fs-lg"
+                    style="
+                      color: #fff;
+                      width: auto;
+                      height: auto;
+                      position: static;
+                    "
+                    >16:9 Media Ratio</span
+                  >
+                </div>
+                <h4 class="aura-card-title">Card Anatomy ครบส่วน</h4>
+                <p class="aura-card-text aura-flex-fill">
+                  ตัวอย่างการใช้ <code>aura-card-header</code>,
+                  <code>aura-card-title</code>, <code>aura-card-text</code> และ
+                  <code>aura-card-footer</code> พร้อม
+                  <code>aura-card-hover</code>
+                </p>
+                <div
+                  class="aura-card-footer aura-d-flex aura-justify-content-between aura-align-items-center"
+                >
+                  <span class="aura-fs-xs aura-muted">อัปเดตเมื่อสักครู่</span>
+                  <button
+                    class="aura-btn aura-btn-glass aura-btn-sm"
+                    type="button"
+                  >
+                    ดูเพิ่ม
                   </button>
                 </div>
               </div>
+            </div>
 
-              <!-- Spinners & Skeleton Preview -->
-              <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem;">
-                <span class="aura-spinner"></span>
-                <span class="aura-muted" style="font-size: 0.9rem;">กำลังประมวลผลข้อมูล Real-time...</span>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="aura-card aura-h-100 aura-stack">
+                <div>
+                  <h3 class="aura-card-title">📋 List Group &amp; Navs</h3>
+                  <p class="aura-card-text aura-fs-sm">
+                    เมนูรายการพร้อมสถานะ Active / Disabled
+                  </p>
+                </div>
+                <div class="aura-list-group">
+                  <a href="#components" class="aura-list-group-item active"
+                    >⚡ ภาพรวมระบบ (Active)</a
+                  >
+                  <a href="#components" class="aura-list-group-item"
+                    >🎨 ธีมและตัวแปรสี</a
+                  >
+                  <a href="#components" class="aura-list-group-item"
+                    >🔌 ปลั๊กอินเสริม</a
+                  >
+                  <span class="aura-list-group-item disabled"
+                    >🔒 ตั้งค่าขั้นสูง (Disabled)</span
+                  >
+                </div>
+                <div>
+                  <ul class="aura-nav aura-nav-pills aura-mb-3">
+                    <li>
+                      <a class="aura-nav-link active" href="#components"
+                        >Pills 1</a
+                      >
+                    </li>
+                    <li>
+                      <a class="aura-nav-link" href="#components">Pills 2</a>
+                    </li>
+                    <li>
+                      <a class="aura-nav-link" href="#components">Pills 3</a>
+                    </li>
+                  </ul>
+                  <ul class="aura-nav aura-nav-underline">
+                    <li>
+                      <a class="aura-nav-link active" href="#components"
+                        >Underline Tab</a
+                      >
+                    </li>
+                    <li>
+                      <a class="aura-nav-link" href="#components">Analytics</a>
+                    </li>
+                    <li>
+                      <a class="aura-nav-link" href="#components">Logs</a>
+                    </li>
+                  </ul>
+                </div>
               </div>
-              <div class="aura-skeleton" style="margin-top: 0.5rem; width: 80%;"></div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Row: Glass Table & Alerts -->
-      <div class="aura-row" style="margin-top: 2rem;">
-        <div class="col-8">
-          <div class="aura-card" style="height: 100%;">
-            <h3 style="margin-bottom: 0.5rem;">📑 ตารางข้อมูลสไตล์กระจกฝ้า (Glass Table)</h3>
-            <p class="aura-muted" style="font-size: 0.9rem; margin-bottom: 1.5rem;">จัดข้อมูลให้สวยงาม อ่านง่าย
-              และเป็นระเบียบ</p>
+            <!-- Interactive Overlays, Alerts, Toasts, Popover, Collapse -->
+            <div class="col-12 col-lg-4">
+              <div class="aura-card aura-h-100 aura-stack">
+                <div>
+                  <h3 class="aura-card-title">
+                    🔔 Alerts, Toasts &amp; Overlays
+                  </h3>
+                  <p class="aura-card-text aura-fs-sm">
+                    กล่องแจ้งเตือน Popover, Tooltip, Dropdown และ Collapse
+                  </p>
+                </div>
 
-            <div class="aura-table-responsive">
-              <table class="aura-table aura-table-hover" style="text-align: left;">
-                <thead>
-                  <tr
-                    style="border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--aura-muted); font-size: 0.9rem;">
-                    <th style="padding: 0.75rem 1rem;">สมาชิก</th>
-                    <th style="padding: 0.75rem 1rem;">ตำแหน่ง</th>
-                    <th style="padding: 0.75rem 1rem;">สถานะ</th>
-                    <th style="padding: 0.75rem 1rem;">จัดการ</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                    <td style="padding: 1rem; display: flex; align-items: center; gap: 0.75rem;">
-                      <div class="aura-avatar">A</div>
-                      <div>
-                        <strong>Alex Turner</strong>
-                        <div class="aura-muted" style="font-size: 0.75rem;">alex@auracss.com</div>
+                <div class="aura-stack aura-gap-2">
+                  <div class="aura-alert aura-alert-info">
+                    ℹ ข้อมูล: รองรับระบบธีมอัตโนมัติ
+                  </div>
+                  <div
+                    class="aura-alert aura-alert-success aura-alert-dismissible"
+                  >
+                    <span>✓ ประมวลผล CSS สำเร็จเรียบร้อย</span>
+                    <button
+                      class="aura-alert-close"
+                      type="button"
+                      data-aura-dismiss="alert"
+                      aria-label="ปิดการแจ้งเตือน"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <div class="aura-alert aura-alert-warning">
+                    ⚠ มีการอัปเดตเวอร์ชันใหม่ 3.2.0
+                  </div>
+                  <div class="aura-alert aura-alert-danger">
+                    ✕ เกิดข้อผิดพลาดในการเชื่อมต่อ API
+                  </div>
+                </div>
+
+                <div>
+                  <span class="aura-fs-xs aura-muted aura-d-block aura-mb-2"
+                    >ทดสอบ Toast ทั้ง 4 ประเภท:</span
+                  >
+                  <div class="aura-d-flex aura-flex-wrap aura-gap-2">
+                    <button
+                      class="aura-btn aura-btn-glass aura-btn-sm"
+                      type="button"
+                      onclick="
+                        Aura.toast({
+                          title: 'Info',
+                          message: 'ข้อมูลทั่วไป',
+                          type: 'info',
+                        })
+                      "
+                    >
+                      Info
+                    </button>
+                    <button
+                      class="aura-btn aura-btn-emerald aura-btn-sm"
+                      type="button"
+                      onclick="
+                        Aura.toast({
+                          title: 'Success',
+                          message: 'บันทึกข้อมูลแล้ว',
+                          type: 'success',
+                        })
+                      "
+                    >
+                      Success
+                    </button>
+                    <button
+                      class="aura-btn aura-btn-warning aura-btn-sm"
+                      type="button"
+                      onclick="
+                        Aura.toast({
+                          title: 'Warning',
+                          message: 'พื้นที่ใกล้เต็ม',
+                          type: 'warning',
+                        })
+                      "
+                    >
+                      Warning
+                    </button>
+                    <button
+                      class="aura-btn aura-btn-danger aura-btn-sm"
+                      type="button"
+                      onclick="
+                        Aura.toast({
+                          title: 'Error',
+                          message: 'ไม่สามารถเชื่อมต่อได้',
+                          type: 'error',
+                        })
+                      "
+                    >
+                      Error
+                    </button>
+                  </div>
+                </div>
+
+                <div class="aura-d-flex aura-flex-wrap aura-gap-2">
+                  <div class="aura-dropdown">
+                    <button
+                      class="aura-btn aura-btn-glass aura-btn-sm"
+                      type="button"
+                      data-aura-toggle="dropdown"
+                    >
+                      Dropdown ▾
+                    </button>
+                    <div class="aura-dropdown-menu">
+                      <a class="aura-dropdown-item" href="#faq"
+                        >อ่านคำถามที่พบบ่อย</a
+                      >
+                      <button
+                        class="aura-dropdown-item"
+                        type="button"
+                        onclick="
+                          Aura.toast({
+                            title: 'Dropdown',
+                            message: 'คลิกเมนูสำเร็จ',
+                            type: 'success',
+                          })
+                        "
+                      >
+                        ทดสอบคลิก
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="aura-popover-wrap">
+                    <button
+                      class="aura-btn aura-btn-glass aura-btn-sm"
+                      type="button"
+                    >
+                      Hover Popover
+                    </button>
+                    <div class="aura-popover" role="tooltip">
+                      <div class="aura-popover-title">Aura Popover</div>
+                      <div class="aura-fs-xs aura-muted">
+                        กล่องข้อมูลลอยขึ้นมาเมื่อวางเมาส์หรือโฟกัส
                       </div>
-                    </td>
-                    <td style="padding: 1rem;">Frontend Lead</td>
-                    <td style="padding: 1rem;"><span class="aura-badge aura-badge-emerald">Active</span></td>
-                    <td style="padding: 1rem;"><button class="aura-btn aura-btn-glass aura-btn-sm">แก้ไข</button></td>
-                  </tr>
-                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                    <td style="padding: 1rem; display: flex; align-items: center; gap: 0.75rem;">
-                      <div class="aura-avatar" style="background: var(--grad-cyber);">S</div>
-                      <div>
-                        <strong>Sarah Connor</strong>
-                        <div class="aura-muted" style="font-size: 0.75rem;">sarah@cyber.io</div>
-                      </div>
-                    </td>
-                    <td style="padding: 1rem;">UI/UX Specialist</td>
-                    <td style="padding: 1rem;"><span class="aura-badge aura-badge-cyber">Syncing</span></td>
-                    <td style="padding: 1rem;"><button class="aura-btn aura-btn-glass aura-btn-sm">แก้ไข</button></td>
-                  </tr>
-                </tbody>
-              </table>
+                    </div>
+                  </div>
+
+                  <button
+                    class="aura-btn aura-btn-glass aura-btn-sm"
+                    type="button"
+                    data-aura-toggle="collapse"
+                    data-aura-target="#demo-collapse"
+                  >
+                    Collapse ↕
+                  </button>
+                </div>
+
+                <div class="aura-collapse" id="demo-collapse">
+                  <div
+                    class="aura-p-3 aura-rounded-3 aura-bg-surface-2 aura-border aura-fs-sm"
+                  >
+                    เนื้อหาภายใน <code>.aura-collapse</code> ที่ย่อ-ขยายได้ด้วย
+                    CSS Grid Animation!
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Feedback & Alerts -->
-        <div class="col-4">
-          <div class="aura-card" style="display: flex; flex-direction: column; gap: 1rem; height: 100%;">
-            <h3 style="margin-bottom: 0.5rem;">🔔 กล่องแจ้งเตือน (Alerts)</h3>
-            <div class="aura-alert aura-alert-success aura-alert-dismissible">
-              <span>✓ ประมวลผล CSS สำเร็จเรียบร้อย</span>
-              <button class="aura-alert-close" type="button" data-aura-dismiss="alert" aria-label="ปิดการแจ้งเตือน">×</button>
-            </div>
-            <div class="aura-alert aura-alert-warning">
-              ⚠ มีการอัปเดตเวอร์ชันใหม่ 3.2.0
-            </div>
-            <div class="aura-alert aura-alert-danger">
-              ✕ เกิดข้อผิดพลาดในการเชื่อมต่อ API
+          <!-- Row 3: Glass & Striped Table -->
+          <div class="aura-row aura-g-4 aura-mt-4">
+            <div class="col-12">
+              <div class="aura-card">
+                <div
+                  class="aura-d-flex aura-justify-content-between aura-align-items-center aura-flex-wrap aura-gap-3 aura-mb-4"
+                >
+                  <div>
+                    <h3 class="aura-card-title aura-mb-1">
+                      📑 ตารางข้อมูลสไตล์กระจกฝ้า (Glass &amp; Striped Table)
+                    </h3>
+                    <p class="aura-card-text aura-fs-sm">
+                      ใช้ <code>aura-table-responsive</code>,
+                      <code>aura-table-striped</code> และ
+                      <code>aura-table-hover</code>
+                    </p>
+                  </div>
+                  <ol class="aura-breadcrumb aura-mb-0">
+                    <li class="aura-breadcrumb-item">
+                      <a href="#">หน้าหลัก</a>
+                    </li>
+                    <li class="aura-breadcrumb-item">
+                      <a href="#components">คอมโพเนนต์</a>
+                    </li>
+                    <li class="aura-breadcrumb-item active" aria-current="page">
+                      ตารางสมาชิก
+                    </li>
+                  </ol>
+                </div>
+
+                <div class="aura-table-responsive">
+                  <table class="aura-table aura-table-striped aura-table-hover">
+                    <thead>
+                      <tr>
+                        <th>สมาชิก</th>
+                        <th>ตำแหน่ง</th>
+                        <th>สถานะ</th>
+                        <th>จัดการ</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="aura-hstack aura-gap-3">
+                            <div class="aura-avatar">A</div>
+                            <div>
+                              <strong>Alex Turner</strong>
+                              <div class="aura-muted aura-fs-xs">
+                                alex@auracss.com
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>Frontend Lead</td>
+                        <td>
+                          <span class="aura-badge aura-badge-emerald"
+                            >Active</span
+                          >
+                        </td>
+                        <td>
+                          <button
+                            class="aura-btn aura-btn-glass aura-btn-sm"
+                            type="button"
+                          >
+                            แก้ไข
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="aura-hstack aura-gap-3">
+                            <div
+                              class="aura-avatar"
+                              style="background: var(--grad-cyber)"
+                            >
+                              S
+                            </div>
+                            <div>
+                              <strong>Sarah Connor</strong>
+                              <div class="aura-muted aura-fs-xs">
+                                sarah@cyber.io
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>UI/UX Specialist</td>
+                        <td>
+                          <span class="aura-badge aura-badge-cyber"
+                            >Syncing</span
+                          >
+                        </td>
+                        <td>
+                          <button
+                            class="aura-btn aura-btn-glass aura-btn-sm"
+                            type="button"
+                          >
+                            แก้ไข
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-        <!-- COMPONENT KIT -->
+        <!-- COMPONENT KIT (Stepper, Pagination, Input Group, Timeline) -->
         <section id="kit" class="aura-my-8">
-          <div class="aura-text-center aura-mb-7">
+          <div class="aura-text-center aura-mb-7 aura-reveal">
             <span class="aura-badge aura-badge-sunset">UI Kit</span>
-            <h2 class="section-title aura-mt-3">คอมโพเนนต์ใหม่ในชุด</h2>
+            <h2 class="section-title aura-mt-3">คอมโพเนนต์นำทางและไทม์ไลน์</h2>
           </div>
           <div class="aura-row aura-g-4">
             <div class="col-12 col-lg-7">
@@ -695,6 +1440,9 @@
                   </li>
                   <li class="aura-page-item">
                     <a class="aura-page-link" href="#kit">3</a>
+                  </li>
+                  <li class="aura-page-item disabled">
+                    <a class="aura-page-link" href="#kit">…</a>
                   </li>
                   <li class="aura-page-item">
                     <a class="aura-page-link" href="#kit" aria-label="ถัดไป"
@@ -729,7 +1477,7 @@
             </div>
             <div class="col-12 col-lg-5">
               <div class="aura-card aura-h-100">
-                <h3 class="aura-fs-xl aura-mb-5">Timeline</h3>
+                <h3 class="aura-fs-xl aura-mb-5">Timeline &amp; Progress</h3>
                 <ul class="aura-timeline">
                   <li class="aura-timeline-item">
                     <p class="aura-timeline-title">v3.0 Ambient Core</p>
@@ -751,23 +1499,21 @@
                 <div class="aura-progress aura-mt-4">
                   <div class="aura-progress-bar" style="width: 82%"></div>
                 </div>
-                <div class="aura-d-flex aura-gap-3 aura-mt-5 aura-flex-wrap">
+                <div
+                  class="aura-d-flex aura-gap-3 aura-mt-5 aura-flex-wrap aura-align-items-center"
+                >
                   <button
                     class="aura-btn aura-btn-glass aura-btn-sm"
                     type="button"
                     data-aura-tooltip="คัดลอกคำสั่งติดตั้ง"
-                    onclick="Aura.copy('npm install auracss')"
+                    onclick="Aura.copy('npm i auracss-ui')"
                   >
                     📋 npm i auracss
                   </button>
-                  <span class="aura-chip"
-                    ><span
-                      class="aura-dot"
-                      aria-hidden="true"
-                      style="animation: none"
-                    ></span>
-                    พร้อมใช้งาน</span
-                  >
+                  <span class="aura-chip">
+                    <span class="aura-dot" aria-hidden="true"></span>
+                    พร้อมใช้งาน
+                  </span>
                 </div>
               </div>
             </div>
@@ -776,10 +1522,9 @@
 
         <!-- CTA -->
         <section class="aura-my-8">
-          <div class="aura-gradient-border">
+          <div class="aura-gradient-border aura-gradient-border-animated">
             <div
-              class="aura-aurora aura-text-center aura-rounded-4"
-              style="padding: 4rem 1.5rem"
+              class="aura-aurora aura-text-center aura-rounded-4 aura-py-8 aura-px-4"
             >
               <h2 class="section-title aura-mb-3">
                 พร้อมแล้ว <span class="aura-text-aurora">ลงมือเลย</span>
@@ -788,91 +1533,103 @@
                 ติดตั้งในหนึ่งบรรทัด ใช้ได้กับทุกเฟรมเวิร์ก
               </p>
               <div class="aura-code-box aura-mx-auto" style="max-width: 420px">
-                <span style="color: var(--aura-cyber); font-weight: 700"
-                  >$</span
-                >
-                <span>npm install auracss</span>
+                <span class="aura-text-cyber aura-fw-bold">$</span>
+                <span>npm i auracss-ui</span>
                 <button
                   class="aura-copy-btn"
                   type="button"
-                  onclick="Aura.copy('npm install auracss')"
+                  onclick="Aura.copy('npm i auracss-ui')"
                 >
                   📋 คัดลอก
                 </button>
               </div>
-              <button
-                class="aura-btn aura-btn-glass aura-btn-sm"
-                type="button"
-                data-aura-toggle="modal"
-                data-aura-target="#modal-install"
+              <div
+                class="aura-d-flex aura-justify-content-center aura-gap-3 aura-flex-wrap"
               >
-                วิธีติดตั้ง
+                <button
+                  class="aura-btn aura-btn-glass aura-btn-sm"
+                  type="button"
+                  data-aura-toggle="modal"
+                  data-aura-target="#modal-install"
+                >
+                  วิธีติดตั้ง (Modal ปกติ)
+                </button>
+                <button
+                  class="aura-btn aura-btn-glass aura-btn-sm"
+                  type="button"
+                  data-aura-toggle="modal"
+                  data-aura-target="#modal-large"
+                >
+                  ดูตัวอย่าง Modal ใหญ่
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ ACCORDION -->
+        <section
+          id="faq"
+          class="aura-my-8 aura-mx-auto"
+          style="max-width: 800px"
+        >
+          <div class="aura-text-center aura-mb-6">
+            <span class="aura-badge aura-badge-outline">Q&amp;A</span>
+            <h2 class="section-title aura-mt-2">คำถามที่พบบ่อย</h2>
+          </div>
+
+          <div class="aura-accordion">
+            <div class="aura-accordion-item">
+              <button
+                class="aura-accordion-header"
+                id="faq-a-button"
+                data-aura-toggle="accordion"
+                aria-controls="faq-a"
+              >
+                AuraCSS แตกต่างจาก CSS Framework ทั่วไปอย่างไร? <span>▾</span>
               </button>
+              <div
+                class="aura-accordion-content"
+                id="faq-a"
+                role="region"
+                aria-labelledby="faq-a-button"
+              >
+                <div class="aura-accordion-body">
+                  AuraCSS โฟกัสไปที่เอฟเฟกต์แสงไฟ (Ambient Lighting) และ
+                  Micro-interactions ยุคใหม่ เช่น แสงไฟสปอร์ตไลท์ตามเมาส์,
+                  ขอบลำแสงหมุนวน 360 องศา โดยคุณไม่ต้องเสียเวลาเขียนโค้ด Shader
+                  หรือคำนวณคณิตศาสตร์ซับซ้อนเอง
+                </div>
+              </div>
+            </div>
+            <div class="aura-accordion-item">
+              <button
+                class="aura-accordion-header"
+                id="faq-b-button"
+                data-aura-toggle="accordion"
+                aria-controls="faq-b"
+              >
+                รองรับการใช้งานร่วมกับ React, Vue หรือ Next.js หรือไม่?
+                <span>▾</span>
+              </button>
+              <div
+                class="aura-accordion-content"
+                id="faq-b"
+                role="region"
+                aria-labelledby="faq-b-button"
+              >
+                <div class="aura-accordion-body">
+                  รองรับ 100% เพราะสร้างขึ้นด้วย Pure CSS และ Vanilla JS
+                  ที่เป็นมาตรฐานเว็บแท้ สามารถ Import
+                  ไปใช้ได้กับทุกเฟรมเวิร์กในโลก
+                </div>
+              </div>
             </div>
           </div>
         </section>
       </div>
-
-      <!-- ❓ 4. FAQ ACCORDION -->
-
-      </div>
-      <section id="faq" style="max-width: 800px; margin: 6rem auto">
-        <div style="text-align: center; margin-bottom: 3rem">
-          <span class="aura-badge aura-badge-outline">Q&A</span>
-          <h2 style="font-size: 2rem; margin-top: 0.5rem">คำถามที่พบบ่อย</h2>
-        </div>
-
-        <div class="aura-accordion">
-          <div class="aura-accordion-item">
-            <button
-              class="aura-accordion-header"
-              id="faq-a-button"
-              data-aura-toggle="accordion"
-              aria-controls="faq-a"
-            >
-              AuraCSS แตกต่างจาก CSS Framework ทั่วไปอย่างไร? <span>▾</span>
-            </button>
-            <div
-              class="aura-accordion-content"
-              id="faq-a"
-              role="region"
-              aria-labelledby="faq-a-button"
-            >
-              <div class="aura-accordion-body">
-                AuraCSS โฟกัสไปที่เอฟเฟกต์แสงไฟ (Ambient Lighting) และ
-                Micro-interactions ยุคใหม่ เช่น แสงไฟสปอร์ตไลท์ตามเมาส์,
-                ขอบลำแสงหมุนวน 360 องศา โดยคุณไม่ต้องเสียเวลาเขียนโค้ด Shader
-                หรือคำนวณคณิตศาสตร์ซับซ้อนเอง
-              </div>
-            </div>
-          </div>
-          <div class="aura-accordion-item">
-            <button
-              class="aura-accordion-header"
-              id="faq-b-button"
-              data-aura-toggle="accordion"
-              aria-controls="faq-b"
-            >
-              รองรับการใช้งานร่วมกับ React, Vue หรือ Next.js หรือไม่?
-              <span>▾</span>
-            </button>
-            <div
-              class="aura-accordion-content"
-              id="faq-b"
-              role="region"
-              aria-labelledby="faq-b-button"
-            >
-              <div class="aura-accordion-body">
-                รองรับ 100% เพราะสร้างขึ้นด้วย Pure CSS และ Vanilla JS
-                ที่เป็นมาตรฐานเว็บแท้ สามารถ Import
-                ไปใช้ได้กับทุกเฟรมเวิร์กในโลก
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </main>
+
     <!-- FOOTER -->
     <footer class="aura-border-top aura-mt-8 site-footer">
       <div class="aura-container">
@@ -978,7 +1735,7 @@
             type="button"
             onclick="
               Aura.copy(
-                '&lt;link rel=&quot;stylesheet&quot; href=&quot;dist/aura.css&quot;&gt;',
+                '<link rel=&quot;stylesheet&quot; href=&quot;dist/aura.css&quot;>',
               )
             "
           >
@@ -992,6 +1749,59 @@
             data-aura-dismiss="modal"
           >
             ปิด
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LARGE MODAL DEMO -->
+    <div
+      class="aura-modal-backdrop"
+      id="modal-large"
+      aria-hidden="true"
+      aria-labelledby="modal-large-title"
+    >
+      <div
+        class="aura-modal aura-modal-lg"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-large-title"
+      >
+        <div
+          class="aura-d-flex aura-justify-content-between aura-align-items-center aura-mb-4"
+        >
+          <h3 id="modal-large-title" class="aura-mb-0">
+            ตัวอย่าง Modal ขนาดใหญ่ (aura-modal-lg)
+          </h3>
+          <button
+            class="aura-btn-close"
+            type="button"
+            data-aura-dismiss="modal"
+            aria-label="ปิด"
+          >
+            ×
+          </button>
+        </div>
+        <p class="aura-muted aura-fs-sm">
+          คุณสามารถสลับคลาสเป็น <code>aura-modal-sm</code>,
+          <code>aura-modal-lg</code> หรือ <code>aura-modal-xl</code> ได้ทันที
+          พร้อมรองรับการกด <kbd class="aura-kbd">Esc</kbd> เพื่อปิดและล็อก Focus
+          อยู่ภายในกล่องอัตโนมัติ
+        </p>
+        <div class="aura-d-flex aura-justify-content-end aura-gap-2 aura-mt-5">
+          <button
+            class="aura-btn aura-btn-glass aura-btn-sm"
+            type="button"
+            data-aura-dismiss="modal"
+          >
+            ยกเลิก
+          </button>
+          <button
+            class="aura-btn aura-btn-cosmic aura-btn-sm"
+            type="button"
+            data-aura-dismiss="modal"
+          >
+            ตกลง
           </button>
         </div>
       </div>

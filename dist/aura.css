@@ -1,161 +1,506 @@
 /* ============================================================
-   AuraCSS — Design Tokens  (ทุกตัวแปรขึ้นต้นด้วย --aura- เสมอ)
-   หมายเหตุ: CSS variable ใช้ใน @media ไม่ได้ จึงเก็บ breakpoint ไว้เป็นข้อมูลอ้างอิง
-   sm 576 · md 768 · lg 992 · xl 1200 · xxl 1400
+   AuraCSS v2 — Modern Layer Architecture
    ============================================================ */
-:root {
-  /* Layout */
-  --aura-container: 1200px;
-  --aura-container-sm: 540px;
-  --aura-container-md: 720px;
-  --aura-container-lg: 960px;
-  --aura-container-xl: 1140px;
-  --aura-container-xxl: 1320px;
-  --aura-container-padding: 1rem;
-  --aura-gutter-x: 1.5rem;
-  --aura-gutter-y: 0;
-  --aura-bp-sm: 576px;
-  --aura-bp-md: 768px;
-  --aura-bp-lg: 992px;
-  --aura-bp-xl: 1200px;
-  --aura-bp-xxl: 1400px;
+@layer aura.reset, aura.tokens, aura.base, aura.components, aura.effects, aura.utilities;
 
-  /* Spacing scale */
-  --aura-space-0: 0;
-  --aura-space-1: .25rem;
-  --aura-space-2: .5rem;
-  --aura-space-3: .75rem;
-  --aura-space-4: 1rem;
-  --aura-space-5: 1.5rem;
-  --aura-space-6: 2rem;
-  --aura-space-7: 3rem;
-  --aura-space-8: 4rem;
+@layer aura.tokens {
+  :root {
+    /* Layout */
+    --aura-container: 1200px;
+    --aura-container-sm: 540px;
+    --aura-container-md: 720px;
+    --aura-container-lg: 960px;
+    --aura-container-xl: 1140px;
+    --aura-container-xxl: 1320px;
+    --aura-container-padding: 1rem;
+    --aura-gutter-x: 1.5rem;
+    --aura-gutter-y: 0;
 
-  /* Typography */
-  --aura-font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif;
-  --aura-font-mono: ui-monospace, 'JetBrains Mono', 'Fira Code', Consolas, monospace;
-  --aura-fs-xs: .75rem;
-  --aura-fs-sm: .875rem;
-  --aura-fs-base: 1rem;
-  --aura-fs-lg: 1.125rem;
-  --aura-fs-xl: 1.25rem;
-  --aura-fs-2xl: 1.5rem;
-  --aura-fs-3xl: 1.875rem;
-  --aura-fs-4xl: 2.25rem;
-  --aura-fs-5xl: 3rem;
-  --aura-fs-6xl: 4rem;
-  --aura-lh-tight: 1.2;
-  --aura-lh-base: 1.6;
-  --aura-lh-loose: 1.9;
+    /* Spacing scale */
+    --aura-space-0: 0;
+    --aura-space-1: .25rem;
+    --aura-space-2: .5rem;
+    --aura-space-3: .75rem;
+    --aura-space-4: 1rem;
+    --aura-space-5: 1.5rem;
+    --aura-space-6: 2rem;
+    --aura-space-7: 3rem;
+    --aura-space-8: 4rem;
 
-  /* Palette (+ rgb triplet สำหรับทำ alpha: rgba(var(--aura-cosmic-rgb), .3)) */
-  --aura-cosmic: #6366f1;
-  --aura-cosmic-rgb: 99, 102, 241;
-  --aura-violet: #a855f7;
-  --aura-violet-rgb: 168, 85, 247;
-  --aura-cyber: #06b6d4;
-  --aura-cyber-rgb: 6, 182, 212;
-  --aura-emerald: #10b981;
-  --aura-emerald-rgb: 16, 185, 129;
-  --aura-sunset: #f97316;
-  --aura-sunset-rgb: 249, 115, 22;
-  --aura-amber: #f59e0b;
-  --aura-amber-rgb: 245, 158, 11;
-  --aura-rose: #f43f5e;
-  --aura-rose-rgb: 244, 63, 94;
+    /* Typography */
+    --aura-font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+    --aura-font-mono: ui-monospace, 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    --aura-fs-xs: .75rem;
+    --aura-fs-sm: .875rem;
+    --aura-fs-base: 1rem;
+    --aura-fs-lg: 1.125rem;
+    --aura-fs-xl: 1.25rem;
+    --aura-fs-2xl: 1.5rem;
+    --aura-fs-3xl: 1.875rem;
+    --aura-fs-4xl: 2.25rem;
+    --aura-fs-5xl: 3rem;
+    --aura-fs-6xl: 4rem;
+    --aura-lh-tight: 1.2;
+    --aura-lh-base: 1.6;
+    --aura-lh-loose: 1.9;
 
-  /* Semantic */
-  --aura-primary: var(--aura-cosmic);
-  --aura-primary-rgb: var(--aura-cosmic-rgb);
-  --aura-success: var(--aura-emerald);
-  --aura-success-rgb: var(--aura-emerald-rgb);
-  --aura-warning: var(--aura-amber);
-  --aura-warning-rgb: var(--aura-amber-rgb);
-  --aura-danger: var(--aura-rose);
-  --aura-danger-rgb: var(--aura-rose-rgb);
-  --aura-info: var(--aura-cyber);
-  --aura-info-rgb: var(--aura-cyber-rgb);
+    /* Palette */
+    --aura-cosmic: #6366f1;
+    --aura-cosmic-rgb: 99, 102, 241;
+    --aura-violet: #a855f7;
+    --aura-violet-rgb: 168, 85, 247;
+    --aura-cyber: #06b6d4;
+    --aura-cyber-rgb: 6, 182, 212;
+    --aura-emerald: #10b981;
+    --aura-emerald-rgb: 16, 185, 129;
+    --aura-sunset: #f97316;
+    --aura-sunset-rgb: 249, 115, 22;
+    --aura-amber: #f59e0b;
+    --aura-amber-rgb: 245, 158, 11;
+    --aura-rose: #f43f5e;
+    --aura-rose-rgb: 244, 63, 94;
 
-  /* Gradients */
-  --aura-grad-cosmic: linear-gradient(135deg, #6366f1, #a855f7);
-  --aura-grad-cyber: linear-gradient(135deg, #06b6d4, #3b82f6);
-  --aura-grad-emerald: linear-gradient(135deg, #10b981, #84cc16);
-  --aura-grad-sunset: linear-gradient(135deg, #f97316, #f43f5e);
-  --aura-grad-aurora: linear-gradient(120deg, #6366f1, #06b6d4, #10b981, #a855f7, #6366f1);
-  --aura-cosmic-glow: rgba(var(--aura-cosmic-rgb), .35);
-  --aura-cyber-glow: rgba(var(--aura-cyber-rgb), .35);
-  --aura-emerald-glow: rgba(var(--aura-emerald-rgb), .35);
-  --grad-cosmic: var(--aura-grad-cosmic);
-  --grad-cosmic-strong: var(--aura-grad-cosmic);
-  --grad-cyber: var(--aura-grad-cyber);
-  --grad-emerald: var(--aura-grad-emerald);
-  --grad-sunset: var(--aura-grad-sunset);
-  --grad-aurora: var(--aura-grad-aurora);
+    /* Semantic */
+    --aura-primary: var(--aura-cosmic);
+    --aura-primary-rgb: var(--aura-cosmic-rgb);
+    --aura-on-primary: #ffffff;
+    --aura-secondary: #475569;
+    --aura-success: var(--aura-emerald);
+    --aura-success-rgb: var(--aura-emerald-rgb);
+    --aura-warning: var(--aura-amber);
+    --aura-warning-rgb: var(--aura-amber-rgb);
+    --aura-danger: var(--aura-rose);
+    --aura-danger-rgb: var(--aura-rose-rgb);
+    --aura-info: var(--aura-cyber);
+    --aura-info-rgb: var(--aura-cyber-rgb);
 
-  /* Radius */
-  --aura-radius-0: 0;
-  --aura-radius-1: .25rem;
-  --aura-radius-2: .5rem;
-  --aura-radius-3: .75rem;
-  --aura-radius-4: 1rem;
-  --aura-radius-5: 1.5rem;
-  --aura-radius-pill: 999px;
+    /* Gradients */
+    --aura-grad-cosmic: linear-gradient(135deg, #6366f1, #a855f7);
+    --aura-grad-cyber: linear-gradient(135deg, #06b6d4, #3b82f6);
+    --aura-grad-emerald: linear-gradient(135deg, #10b981, #84cc16);
+    --aura-grad-sunset: linear-gradient(135deg, #f97316, #f43f5e);
+    --aura-grad-aurora: linear-gradient(120deg, #6366f1, #06b6d4, #10b981, #a855f7, #6366f1);
+    --aura-cosmic-glow: rgba(var(--aura-cosmic-rgb), .35);
+    --aura-cyber-glow: rgba(var(--aura-cyber-rgb), .35);
+    --aura-emerald-glow: rgba(var(--aura-emerald-rgb), .35);
 
-  /* Shadows */
-  --aura-shadow-sm: 0 1px 2px rgba(0, 0, 0, .25);
-  --aura-shadow-md: 0 6px 16px rgba(0, 0, 0, .25);
-  --aura-shadow-lg: 0 16px 40px rgba(0, 0, 0, .35);
-  --aura-shadow-xl: 0 30px 70px rgba(0, 0, 0, .45);
+    /* Alias compatibility (แก้บั๊กตัวแปรที่เคยหายไป) */
+    --grad-cosmic: var(--aura-grad-cosmic);
+    --grad-cosmic-strong: var(--aura-grad-cosmic);
+    --grad-cyber: var(--aura-grad-cyber);
+    --grad-emerald: var(--aura-grad-emerald);
+    --grad-sunset: var(--aura-grad-sunset);
+    --grad-aurora: var(--aura-grad-aurora);
 
-  /* Z-index */
-  --aura-z-dropdown: 1000;
-  --aura-z-sticky: 1020;
-  --aura-z-fixed: 1030;
-  --aura-z-offcanvas: 1045;
-  --aura-z-modal: 1055;
-  --aura-z-popover: 1070;
-  --aura-z-tooltip: 1080;
-  --aura-z-toast: 1090;
+    /* Radius */
+    --aura-radius-0: 0;
+    --aura-radius-1: .25rem;
+    --aura-radius-2: .5rem;
+    --aura-radius-3: .75rem;
+    --aura-radius-4: 1rem;
+    --aura-radius-5: 1.5rem;
+    --aura-radius-pill: 999px;
+    --aura-radius-sm: var(--aura-radius-2);
+    --aura-radius: var(--aura-radius-4);
+    --aura-radius-full: var(--aura-radius-pill);
 
-  /* Motion */
-  --aura-ease: cubic-bezier(.22, 1, .36, 1);
-  --aura-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
-  --aura-duration-fast: .15s;
-  --aura-duration: .3s;
-  --aura-duration-slow: .6s;
-  --aura-transition: all var(--aura-duration) var(--aura-ease);
-  --aura-focus-ring: 0 0 0 3px rgba(var(--aura-cosmic-rgb), .45);
+    /* Shadows & Effects */
+    --aura-shadow-sm: 0 1px 2px rgba(0, 0, 0, .25);
+    --aura-shadow-md: 0 6px 16px rgba(0, 0, 0, .25);
+    --aura-shadow-lg: 0 16px 40px rgba(0, 0, 0, .35);
+    --aura-shadow-xl: 0 30px 70px rgba(0, 0, 0, .45);
+    --aura-shadow: var(--aura-shadow-lg);
+    --aura-blur: blur(16px) saturate(160%);
+    --aura-backdrop: rgba(3, 4, 10, .65);
+
+    /* Z-index */
+    --aura-z-dropdown: 1000;
+    --aura-z-sticky: 1020;
+    --aura-z-fixed: 1030;
+    --aura-z-offcanvas: 1045;
+    --aura-z-modal: 1055;
+    --aura-z-popover: 1070;
+    --aura-z-tooltip: 1080;
+    --aura-z-toast: 1090;
+
+    /* Motion & Focus */
+    --aura-ease: cubic-bezier(.22, 1, .36, 1);
+    --aura-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+    --aura-duration-fast: .15s;
+    --aura-duration: .3s;
+    --aura-duration-slow: .6s;
+    --aura-transition: all var(--aura-duration) var(--aura-ease);
+    --transition: var(--aura-transition);
+    --aura-focus-ring: 0 0 0 3px rgba(var(--aura-cosmic-rgb), .45);
+    --aura-focus: var(--aura-focus-ring);
+  }
+
+  /* Dark Theme (Default) */
+  :root,
+  [data-aura-theme="dark"],
+  [data-aura-theme="system"] {
+    color-scheme: dark;
+    --aura-bg: #07080f;
+    --aura-surface: rgba(255, 255, 255, .04);
+    --aura-surface-2: rgba(255, 255, 255, .08);
+    --aura-surface-hover: var(--aura-surface-2);
+    --aura-text: #e8eaf6;
+    --aura-muted: #8b90a8;
+    --aura-text-muted: var(--aura-muted);
+    --aura-border: rgba(255, 255, 255, .1);
+    --aura-glass-bg: rgba(255, 255, 255, .06);
+    --aura-glass-border: rgba(255, 255, 255, .14);
+
+    /* Semantic readable text colors (Dark) */
+    --aura-primary-text: #818cf8;
+    --aura-info-text: #38bdf8;
+    --aura-success-text: #34d399;
+    --aura-warning-text: #fbbf24;
+    --aura-danger-text: #fb7185;
+  }
+
+  /* Light Theme */
+  [data-aura-theme="light"] {
+    color-scheme: light;
+    --aura-bg: #f6f7fb;
+    --aura-surface: rgba(0, 0, 0, .03);
+    --aura-surface-2: rgba(0, 0, 0, .06);
+    --aura-surface-hover: var(--aura-surface-2);
+    --aura-text: #151826;
+    --aura-muted: #5d637a;
+    --aura-text-muted: var(--aura-muted);
+    --aura-border: rgba(0, 0, 0, .12);
+    --aura-glass-bg: rgba(255, 255, 255, .75);
+    --aura-glass-border: rgba(0, 0, 0, .08);
+    --aura-backdrop: rgba(15, 23, 42, .4);
+    --aura-shadow-sm: 0 1px 2px rgba(20, 24, 50, .08);
+    --aura-shadow-md: 0 6px 16px rgba(20, 24, 50, .1);
+    --aura-shadow-lg: 0 16px 40px rgba(20, 24, 50, .14);
+    --aura-shadow-xl: 0 30px 70px rgba(20, 24, 50, .18);
+
+    /* Semantic readable text colors (Light) */
+    --aura-primary-text: #4f46e5;
+    --aura-info-text: #0369a1;
+    --aura-success-text: #047857;
+    --aura-warning-text: #b45309;
+    --aura-danger-text: #be123c;
+  }
+
+  /* System Light Mode Preference */
+  @media (prefers-color-scheme: light) {
+    [data-aura-theme="system"] {
+      color-scheme: light;
+      --aura-bg: #f6f7fb;
+      --aura-surface: rgba(0, 0, 0, .03);
+      --aura-surface-2: rgba(0, 0, 0, .06);
+      --aura-surface-hover: var(--aura-surface-2);
+      --aura-text: #151826;
+      --aura-muted: #5d637a;
+      --aura-text-muted: var(--aura-muted);
+      --aura-border: rgba(0, 0, 0, .12);
+      --aura-glass-bg: rgba(255, 255, 255, .75);
+      --aura-glass-border: rgba(0, 0, 0, .08);
+      --aura-backdrop: rgba(15, 23, 42, .4);
+      --aura-primary-text: #4f46e5;
+      --aura-info-text: #0369a1;
+      --aura-success-text: #047857;
+      --aura-warning-text: #b45309;
+      --aura-danger-text: #be123c;
+    }
+  }
 }
 
-/* Dark (default) */
-:root,
-[data-aura-theme="dark"] {
-  color-scheme: dark;
-  --aura-bg: #07080f;
-  --aura-surface: rgba(255, 255, 255, .04);
-  --aura-surface-2: rgba(255, 255, 255, .08);
-  --aura-text: #e8eaf6;
-  --aura-muted: #8b90a8;
-  --aura-border: rgba(255, 255, 255, .1);
-  --aura-glass-bg: rgba(255, 255, 255, .06);
-  --aura-glass-border: rgba(255, 255, 255, .14);
+@layer aura.reset {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--aura-font-sans);
+    background-color: var(--aura-bg);
+    color: var(--aura-text);
+    line-height: var(--aura-lh-base);
+    transition: background-color .3s ease, color .3s ease;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--aura-focus-ring);
+  }
+
+  ::selection {
+    color: #fff;
+    background: var(--aura-cosmic);
+  }
 }
 
-[data-aura-theme="light"] {
-  color-scheme: light;
-  --aura-bg: #f6f7fb;
-  --aura-surface: rgba(0, 0, 0, .03);
-  --aura-surface-2: rgba(0, 0, 0, .06);
-  --aura-text: #151826;
-  --aura-muted: #5d637a;
-  --aura-border: rgba(0, 0, 0, .12);
-  --aura-glass-bg: rgba(255, 255, 255, .7);
-  --aura-glass-border: rgba(0, 0, 0, .08);
-  --aura-shadow-sm: 0 1px 2px rgba(20, 24, 50, .1);
-  --aura-shadow-md: 0 6px 16px rgba(20, 24, 50, .12);
-  --aura-shadow-lg: 0 16px 40px rgba(20, 24, 50, .16);
-  --aura-shadow-xl: 0 30px 70px rgba(20, 24, 50, .2);
+/* ============================================================
+   NEW COMPONENTS (Floating Label, Icon Input, Dropzone, Stat, Empty)
+   ============================================================ */
+@layer aura.components {
+
+  /* 1. Floating Label Input */
+  .aura-form-floating {
+    position: relative;
+  }
+
+  .aura-form-floating>.aura-input,
+  .aura-form-floating>.aura-textarea {
+    padding-top: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .aura-form-floating>label {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    height: 100%;
+    padding: 0.85rem 1rem;
+    pointer-events: none;
+    color: var(--aura-muted);
+    transform-origin: 0 0;
+    transition: opacity .15s ease, transform .15s ease;
+  }
+
+  .aura-form-floating>.aura-input:focus~label,
+  .aura-form-floating>.aura-input:not(:placeholder-shown)~label,
+  .aura-form-floating>.aura-textarea:focus~label,
+  .aura-form-floating>.aura-textarea:not(:placeholder-shown)~label {
+    opacity: .85;
+    transform: scale(.8) translateY(-.45rem) translateX(.15rem);
+    color: var(--aura-primary-text);
+  }
+
+  /* 2. Input with Leading/Trailing Icons */
+  .aura-input-icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .aura-input-icon-wrap .aura-input.has-icon-start {
+    padding-inline-start: 2.6rem;
+  }
+
+  .aura-input-icon-wrap .aura-input.has-icon-end {
+    padding-inline-end: 2.6rem;
+  }
+
+  .aura-input-icon-start,
+  .aura-input-icon-end {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    color: var(--aura-muted);
+    pointer-events: none;
+  }
+
+  .aura-input-icon-start {
+    inset-inline-start: .9rem;
+  }
+
+  .aura-input-icon-end {
+    inset-inline-end: .9rem;
+  }
+
+  button.aura-input-icon-end {
+    pointer-events: auto;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  /* 3. File Dropzone */
+  .aura-dropzone {
+    position: relative;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    gap: var(--aura-space-2);
+    padding: var(--aura-space-6);
+    border: 2px dashed var(--aura-border);
+    border-radius: var(--aura-radius-4);
+    background: var(--aura-surface);
+    color: var(--aura-muted);
+    cursor: pointer;
+    transition: var(--aura-transition);
+  }
+
+  .aura-dropzone:hover,
+  .aura-dropzone.is-dragover {
+    border-color: var(--aura-cosmic);
+    background: rgba(var(--aura-cosmic-rgb), .08);
+    color: var(--aura-text);
+  }
+
+  .aura-dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* 4. Stat / KPI Card (Dashboard) */
+  .aura-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--aura-space-2);
+    padding: var(--aura-space-5);
+    background: var(--aura-surface);
+    border: 1px solid var(--aura-border);
+    border-radius: var(--aura-radius-4);
+    backdrop-filter: var(--aura-blur);
+  }
+
+  .aura-stat-label {
+    font-size: var(--aura-fs-sm);
+    color: var(--aura-muted);
+    font-weight: 500;
+  }
+
+  .aura-stat-value {
+    font-size: var(--aura-fs-3xl);
+    font-weight: 800;
+    letter-spacing: -.03em;
+  }
+
+  .aura-stat-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    font-size: var(--aura-fs-xs);
+    font-weight: 600;
+  }
+
+  .aura-stat-delta.is-up {
+    color: var(--aura-success-text);
+  }
+
+  .aura-stat-delta.is-down {
+    color: var(--aura-danger-text);
+  }
+
+  /* 5. Empty State */
+  .aura-empty {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    gap: var(--aura-space-3);
+    padding: var(--aura-space-7) var(--aura-space-5);
+    border: 1px dashed var(--aura-border);
+    border-radius: var(--aura-radius-4);
+    color: var(--aura-muted);
+  }
+
+  .aura-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--aura-surface-2);
+    color: var(--aura-primary-text);
+    font-size: 1.5rem;
+  }
+
+  /* Container Query Wrapper (ให้การ์ดปรับตัวตามขนาดกล่องตัวเอง) */
+  .aura-cq {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 480px) {
+    .aura-cq-row {
+      display: flex;
+      align-items: center;
+      gap: var(--aura-space-5);
+    }
+  }
 }
+
+/* ============================================================
+   MODERN UTILITIES (Native Aspect Ratio & CSS Grid)
+   ============================================================ */
+@layer aura.utilities {
+
+  /* Native Aspect Ratio (แทน padding-top hack) */
+  .aura-ratio {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .aura-ratio>* {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .aura-ratio-1x1 {
+    aspect-ratio: 1 / 1;
+  }
+
+  .aura-ratio-4x3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  .aura-ratio-16x9 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .aura-ratio-21x9 {
+    aspect-ratio: 21 / 9;
+  }
+
+  /* CSS Grid Utilities (ใช้สะดวกกว่า 12-col ในหลายงาน) */
+  .aura-grid-cols-1 {
+    display: grid !important;
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+
+  .aura-grid-cols-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .aura-grid-cols-3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .aura-grid-cols-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .aura-grid-auto {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)) !important;
+  }
+
+  /* หมายเหตุ: ให้นำ Grid (row/col) และ Spacing/Display utilities เดิมของคุณมาวางต่อตรงนี้ */
+}
+
 *,
 *::before,
 *::after {
@@ -252,6 +597,7 @@ textarea:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -261,6 +607,7 @@ textarea:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
 /* AuraCSS Grid — container · row · col (Bootstrap-style, 12 คอลัมน์, mobile-first) — generated */
 
 .aura-container,
@@ -1651,6 +1998,7 @@ textarea:focus-visible,
     order: 13
   }
 }
+
 /* --- BUTTONS & RIPPLE EFFECT --- */
 .aura-btn {
   display: inline-flex;
@@ -1833,6 +2181,7 @@ textarea:focus-visible,
     opacity: 0;
   }
 }
+
 /* --- CARDS, SPOTLIGHT, BORDER BEAM & EFFECTS --- */
 .aura-card {
   background: var(--aura-surface);
@@ -2004,6 +2353,7 @@ textarea:focus-visible,
     background-position: -200% 0;
   }
 }
+
 /* Card parts · List group · Input group · Form check/range · Validation · Timeline · Chip · Kbd */
 .aura-card-header,
 .aura-card-footer {
@@ -2398,6 +2748,7 @@ textarea.aura-input {
   margin: var(--aura-space-5) 0;
   background: linear-gradient(90deg, transparent, var(--aura-border), transparent)
 }
+
 /* --- MODAL, TOAST, ALERT, TOOLTIP & LOADERS --- */
 .aura-alert {
   padding: 1rem 1.25rem;
@@ -2497,9 +2848,17 @@ body.aura-modal-open {
   overflow-y: auto;
 }
 
-.aura-modal-sm { max-width: 360px; }
-.aura-modal-lg { max-width: 760px; }
-.aura-modal-xl { max-width: 1000px; }
+.aura-modal-sm {
+  max-width: 360px;
+}
+
+.aura-modal-lg {
+  max-width: 760px;
+}
+
+.aura-modal-xl {
+  max-width: 1000px;
+}
 
 .aura-modal-backdrop.active .aura-modal {
   transform: scale(1) translateY(0);
@@ -2622,6 +2981,7 @@ body.aura-modal-open {
     width: 100%;
   }
 }
+
 /* --- FORMS & INPUT CONTROLS --- */
 .aura-input,
 .aura-select,
@@ -2757,24 +3117,25 @@ input.aura-radio {
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.aura-switch input:checked + .aura-switch-track {
+.aura-switch input:checked+.aura-switch-track {
   border-color: var(--aura-primary);
   background: var(--aura-primary);
 }
 
-.aura-switch input:checked + .aura-switch-track::after {
+.aura-switch input:checked+.aura-switch-track::after {
   background: #fff;
   transform: translateX(1.1rem);
 }
 
-.aura-switch input:focus-visible + .aura-switch-track {
+.aura-switch input:focus-visible+.aura-switch-track {
   box-shadow: var(--aura-focus);
 }
 
-.aura-switch input:disabled + .aura-switch-track {
+.aura-switch input:disabled+.aura-switch-track {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
 /* --- BADGES, CODE BOX, ACCORDION & PROGRESS --- */
 .aura-badge {
   display: inline-flex;
@@ -2839,16 +3200,38 @@ input.aura-radio {
 }
 
 @media (prefers-color-scheme: light) {
-  [data-aura-theme="system"] .aura-badge-cosmic { color: #4f46e5; }
-  [data-aura-theme="system"] .aura-badge-emerald { color: #047857; }
-  [data-aura-theme="system"] .aura-badge-cyber { color: #0369a1; }
-  [data-aura-theme="system"] .aura-badge-sunset { color: #c2410c; }
+  [data-aura-theme="system"] .aura-badge-cosmic {
+    color: #4f46e5;
+  }
+
+  [data-aura-theme="system"] .aura-badge-emerald {
+    color: #047857;
+  }
+
+  [data-aura-theme="system"] .aura-badge-cyber {
+    color: #0369a1;
+  }
+
+  [data-aura-theme="system"] .aura-badge-sunset {
+    color: #c2410c;
+  }
 }
 
-[data-aura-theme="light"] .aura-badge-cosmic { color: #4f46e5; }
-[data-aura-theme="light"] .aura-badge-emerald { color: #047857; }
-[data-aura-theme="light"] .aura-badge-cyber { color: #0369a1; }
-[data-aura-theme="light"] .aura-badge-sunset { color: #c2410c; }
+[data-aura-theme="light"] .aura-badge-cosmic {
+  color: #4f46e5;
+}
+
+[data-aura-theme="light"] .aura-badge-emerald {
+  color: #047857;
+}
+
+[data-aura-theme="light"] .aura-badge-cyber {
+  color: #0369a1;
+}
+
+[data-aura-theme="light"] .aura-badge-sunset {
+  color: #c2410c;
+}
 
 .aura-code-box {
   background: rgba(0, 0, 0, 0.45);
@@ -3011,7 +3394,7 @@ input.aura-radio {
   background: var(--aura-surface);
 }
 
-.aura-list-item + .aura-list-item {
+.aura-list-item+.aura-list-item {
   border-top: 1px solid var(--aura-border);
 }
 
@@ -3031,7 +3414,7 @@ a.aura-list-item:hover,
   font-size: 0.875rem;
 }
 
-.aura-breadcrumb li + li::before {
+.aura-breadcrumb li+li::before {
   content: "/";
   margin-right: 0.5rem;
   color: var(--aura-text-muted);
@@ -3152,7 +3535,7 @@ a.aura-list-item:hover,
   align-items: center;
 }
 
-.aura-avatar-group .aura-avatar + .aura-avatar {
+.aura-avatar-group .aura-avatar+.aura-avatar {
   margin-left: -0.75rem;
 }
 
@@ -3207,6 +3590,7 @@ a.aura-list-item:hover,
     padding-left: 1rem;
   }
 }
+
 /* --- NAVBAR (Fixed & Solid Floating Glass) --- */
 .aura-navbar {
   display: flex;
@@ -3343,6 +3727,7 @@ a.aura-list-item:hover,
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, visibility 0s;
   }
 }
+
 /* Breadcrumb · Pagination · Nav/Pills · Stepper · Button group */
 .aura-breadcrumb {
   display: flex;
@@ -3596,6 +3981,7 @@ a.aura-list-item:hover,
 .aura-step.done {
   color: var(--aura-text)
 }
+
 /* Close button · Tooltip · Popover · Offcanvas · Collapse */
 .aura-btn-close {
   display: inline-grid;
@@ -3819,6 +4205,7 @@ a.aura-list-item:hover,
 .aura-collapse.show {
   grid-template-rows: 1fr
 }
+
 /* ✨ Effects — ส่วนที่ทำให้ Aura “อลังการ” กว่าเฟรมเวิร์กทั่วไป */
 @keyframes aura-kf-fade {
   from {
@@ -4242,6 +4629,7 @@ a.aura-list-item:hover,
     scroll-behavior: auto !important
   }
 }
+
 /* AuraCSS Utilities — spacing · display · flex · text · color · border · sizing · position — generated */
 .aura-m-0 {
   margin: var(--aura-space-0) !important
