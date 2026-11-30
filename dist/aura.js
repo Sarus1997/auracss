@@ -264,6 +264,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
+      if (node.parentElement.closest('pre, code')) continue;
       if (!originalText.has(node)) originalText.set(node, node.nodeValue);
       node.nodeValue = localizeText(originalText.get(node));
     }
