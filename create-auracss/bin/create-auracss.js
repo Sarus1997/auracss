@@ -744,6 +744,13 @@ const starterPageMarkup = `
 </div>
 `;
 
+const viteStarterPageMarkup = starterPageMarkup
+  .replace('Build with<br /><span class="starter-accent">more atmosphere.</span>', 'Build with<br /><span class="starter-accent">Vite + AuraCSS.</span>')
+  .replace('A thoughtful foundation for interfaces that feel a little different. Shape layouts, add depth, and make the whole thing yours.', 'A fast Vite setup with AuraCSS styling, ready for instant development and a production build.')
+  .replace('YOUR CREATIVE SPACE', 'VITE STARTER')
+  .replace('Pure CSS', 'Vite dev server')
+  .replace('Optional JavaScript', 'Production build');
+
 const templates = {
   html: {
     label: 'Vanilla HTML',
@@ -798,7 +805,7 @@ const templates = {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   </head>
   <body>
-    ${starterPageMarkup}
+    ${viteStarterPageMarkup}
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
@@ -887,8 +894,8 @@ createRoot(document.getElementById('root')).render(
         <main id="main-content">
           <section className="starter-hero" aria-labelledby="starter-title">
             <div className="starter-copy">
-              <h1 id="starter-title">Build with<br /><span className="starter-accent">more atmosphere.</span></h1>
-              <p>A thoughtful foundation for interfaces that feel a little different. Shape layouts, add depth, and make the whole thing yours.</p>
+              <h1 id="starter-title">Build with<br /><span className="starter-accent">React + AuraCSS.</span></h1>
+              <p>A React + Vite foundation for component-driven interfaces, with AuraCSS styling and a theme toggle ready to customize.</p>
               <div className="starter-actions">
                 <a className="starter-button starter-button-primary" href="#start">
                   Start creating
@@ -896,22 +903,22 @@ createRoot(document.getElementById('root')).render(
                 </a>
                 <a className="starter-button starter-button-secondary" href="#features">Explore the system</a>
               </div>
-              <p className="starter-proof"><span className="starter-proof-dot" aria-hidden="true" /> Pure CSS <span aria-hidden="true">/</span> Optional JavaScript <span aria-hidden="true">/</span> Ready to customize</p>
+              <p className="starter-proof"><span className="starter-proof-dot" aria-hidden="true" /> React components <span aria-hidden="true">/</span> Vite-powered <span aria-hidden="true">/</span> Ready to customize</p>
             </div>
 
             <div className="starter-preview" role="img" aria-label="A preview of an ambient interface built with AuraCSS">
               <div className="starter-preview-frame">
                 <div className="starter-preview-bar">
                   <span className="starter-preview-lights" aria-hidden="true"><span /><span /><span /></span>
-                  <span>YOUR CREATIVE SPACE</span>
-                  <span className="starter-preview-live"><span className="starter-live-dot" aria-hidden="true" /> LIVE</span>
+                  <span>REACT COMPONENTS</span>
+                  <span className="starter-preview-live"><span className="starter-live-dot" aria-hidden="true" /> VITE READY</span>
                 </div>
                 <div className="starter-preview-scene">
                   <span className="starter-orbit" aria-hidden="true" />
                   <span className="starter-orb" aria-hidden="true" />
                   <div className="starter-preview-copy">
-                    <span>SHAPE THE MOMENT</span>
-                    <h2>Light, shaped<br />around you.</h2>
+                    <span>COMPONENT FIRST</span>
+                    <h2>A component<br />for every idea.</h2>
                     <p>Small details. A whole new feeling.</p>
                   </div>
                 </div>
@@ -925,21 +932,21 @@ createRoot(document.getElementById('root')).render(
 
           <section className="starter-features" id="features" aria-labelledby="features-title">
             <div className="starter-features-intro">
-              <h2 id="features-title">A useful foundation. A distinct point of view.</h2>
-              <p>Start with the essentials, then take the interface somewhere only you can.</p>
+              <h2 id="features-title">A familiar React foundation.</h2>
+              <p>Compose a responsive interface from components and make the experience your own.</p>
             </div>
             <div className="starter-feature-list">
               <article className="starter-feature-row">
-                <h3>Layouts</h3>
-                <p>A responsive 12-column grid and flexible utilities keep the structure out of your way.</p>
+                <h3>React components</h3>
+                <p>Build your interface from small, reusable pieces.</p>
               </article>
               <article className="starter-feature-row">
-                <h3>Surfaces</h3>
-                <p>Color, light, and layered treatments give everyday components a little more character.</p>
+                <h3>Vite workflow</h3>
+                <p>Start quickly with a modern development server and production build.</p>
               </article>
               <article className="starter-feature-row">
-                <h3>Interactions</h3>
-                <p>Add optional browser behaviors when you need them. Keep the rest lean and familiar.</p>
+                <h3>AuraCSS styles</h3>
+                <p>Use a responsive design system without giving up React flexibility.</p>
               </article>
             </div>
           </section>
@@ -1029,8 +1036,8 @@ export default function Home() {
         <main id="main-content">
           <section className="starter-hero" aria-labelledby="starter-title">
             <div className="starter-copy">
-              <h1 id="starter-title">Build with<br /><span className="starter-accent">more atmosphere.</span></h1>
-              <p>A thoughtful foundation for interfaces that feel a little different. Shape layouts, add depth, and make the whole thing yours.</p>
+              <h1 id="starter-title">Build with<br /><span className="starter-accent">Next.js + AuraCSS.</span></h1>
+              <p>A Next.js App Router foundation with server-rendered pages, client-side interactions, and a responsive AuraCSS design system.</p>
               <div className="starter-actions">
                 <a className="starter-button starter-button-primary" href="#start">
                   Start creating
@@ -1038,22 +1045,22 @@ export default function Home() {
                 </a>
                 <a className="starter-button starter-button-secondary" href="#features">Explore the system</a>
               </div>
-              <p className="starter-proof"><span className="starter-proof-dot" aria-hidden="true" /> Pure CSS <span aria-hidden="true">/</span> Optional JavaScript <span aria-hidden="true">/</span> Ready to customize</p>
+              <p className="starter-proof"><span className="starter-proof-dot" aria-hidden="true" /> App Router <span aria-hidden="true">/</span> Server + client components <span aria-hidden="true">/</span> Ready to customize</p>
             </div>
 
             <div className="starter-preview" role="img" aria-label="A preview of an ambient interface built with AuraCSS">
               <div className="starter-preview-frame">
                 <div className="starter-preview-bar">
                   <span className="starter-preview-lights" aria-hidden="true"><span /><span /><span /></span>
-                  <span>YOUR CREATIVE SPACE</span>
-                  <span className="starter-preview-live"><span className="starter-live-dot" aria-hidden="true" /> LIVE</span>
+                  <span>NEXT.JS APP ROUTER</span>
+                  <span className="starter-preview-live"><span className="starter-live-dot" aria-hidden="true" /> APP READY</span>
                 </div>
                 <div className="starter-preview-scene">
                   <span className="starter-orbit" aria-hidden="true" />
                   <span className="starter-orb" aria-hidden="true" />
                   <div className="starter-preview-copy">
-                    <span>SHAPE THE MOMENT</span>
-                    <h2>Light, shaped<br />around you.</h2>
+                    <span>SERVER TO CLIENT</span>
+                    <h2>Start with a page.<br />Grow into an app.</h2>
                     <p>Small details. A whole new feeling.</p>
                   </div>
                 </div>
@@ -1067,21 +1074,21 @@ export default function Home() {
 
           <section className="starter-features" id="features" aria-labelledby="features-title">
             <div className="starter-features-intro">
-              <h2 id="features-title">A useful foundation. A distinct point of view.</h2>
-              <p>Start with the essentials, then take the interface somewhere only you can.</p>
+              <h2 id="features-title">A useful Next.js foundation.</h2>
+              <p>Use the App Router to build pages and add client interactivity only where it belongs.</p>
             </div>
             <div className="starter-feature-list">
               <article className="starter-feature-row">
-                <h3>Layouts</h3>
-                <p>A responsive 12-column grid and flexible utilities keep the structure out of your way.</p>
+                <h3>App Router</h3>
+                <p>Organize pages and layouts with Next.js file-based routing.</p>
               </article>
               <article className="starter-feature-row">
-                <h3>Surfaces</h3>
-                <p>Color, light, and layered treatments give everyday components a little more character.</p>
+                <h3>Server + client</h3>
+                <p>Keep the page server-rendered and isolate interactive controls as client components.</p>
               </article>
               <article className="starter-feature-row">
-                <h3>Interactions</h3>
-                <p>Add optional browser behaviors when you need them. Keep the rest lean and familiar.</p>
+                <h3>AuraCSS styles</h3>
+                <p>Give every route a consistent, responsive visual foundation.</p>
               </article>
             </div>
           </section>
@@ -1155,8 +1162,464 @@ ${starterStyles}`,
       },
       'next-env.d.ts': '/// <reference types="next" />\n/// <reference types="next/image-types/global" />\n\n// NOTE: This file should not be edited\n'
     }
+  },
+  vue: {
+    label: 'Vue (Vite)',
+    files: {
+      'package.json': {
+        name: '{{name}}',
+        private: true,
+        version: '1.0.0',
+        type: 'module',
+        scripts: { dev: 'vite', build: 'vite build', preview: 'vite preview' },
+        dependencies: { 'auracss-ui': '^3.2.3', vue: '^3.5.0' },
+        devDependencies: { '@vitejs/plugin-vue': '^5.2.0', vite: '^5.4.0' }
+      },
+      'index.html': `<!doctype html>
+<html lang="en" data-aura-theme="dark">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{title}}</title></head>
+  <body><div id="app"></div><script type="module" src="/src/main.js"></script></body>
+</html>
+`,
+      'vite.config.js': `import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+
+export default defineConfig({ plugins: [vue()] });
+`,
+      'src/main.js': `import { createApp } from 'vue';
+import 'auracss-ui';
+import 'auracss-ui/dist/aura.css';
+import './style.css';
+import App from './App.vue';
+
+createApp(App).mount('#app');
+`,
+      'src/App.vue': `<script setup>
+function toggleTheme() {
+  window.Aura.toggleTheme();
+}
+</script>
+
+<template>
+  <div class="starter-page">
+    <div class="starter-shell">
+      <header class="starter-nav">
+        <a class="starter-brand" href="#main-content">AURA<span class="starter-brand-accent">CSS</span></a>
+        <button class="starter-theme" type="button" @click="toggleTheme">Toggle theme</button>
+      </header>
+      <main id="main-content">
+        <section class="starter-hero">
+          <div class="starter-copy">
+            <p class="starter-proof">VUE + AURACSS</p>
+            <h1>Build with<br /><span class="starter-accent">reactive clarity.</span></h1>
+            <p>A ready-to-edit Vue app with AuraCSS styling, reusable components, and a reactive-friendly theme toggle.</p>
+            <div class="starter-actions">
+              <a class="starter-button starter-button-primary" href="https://vuejs.org/guide/introduction.html">Explore Vue</a>
+              <a class="starter-button starter-button-secondary" href="https://auracss.dev">Explore AuraCSS</a>
+            </div>
+          </div>
+          <div class="starter-preview"><div class="starter-preview-frame"><div class="starter-preview-bar"><span>VUE COMPONENTS</span><span class="starter-preview-live">READY</span></div><div class="starter-preview-scene"><div class="starter-preview-copy"><span>COMPOSITION API</span><h2>Reactive by<br />nature.</h2><p>Your next interface starts here.</p></div></div><div class="starter-preview-footer"><span>Vue / AuraCSS</span></div></div></div>
+        </section>
+        <section class="starter-features"><div class="starter-features-intro"><h2>A familiar Vue foundation.</h2><p>Start composing your app with the tools you already know.</p></div><div class="starter-feature-list"><article class="starter-feature-row"><h3>Single-file components</h3><p>Keep template, behavior, and component logic together.</p></article><article class="starter-feature-row"><h3>Reactive UI</h3><p>Use Vue's reactivity to bring your AuraCSS interface to life.</p></article><article class="starter-feature-row"><h3>Ready to grow</h3><p>Add routes, state, and components as your product evolves.</p></article></div></section>
+      </main>
+      <footer class="starter-footer"><p>VUE <span class="starter-brand-accent">×</span> AURACSS</p><p>Made to be made your own.</p></footer>
+    </div>
+  </div>
+</template>
+`,
+      'src/style.css': `@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');\n\n${starterStyles}`
+    }
+  },
+  nuxt: {
+    label: 'Nuxt',
+    files: {
+      'package.json': {
+        name: '{{name}}',
+        private: true,
+        version: '1.0.0',
+        type: 'module',
+        scripts: { dev: 'nuxt dev', build: 'nuxt build', generate: 'nuxt generate', preview: 'nuxt preview' },
+        dependencies: { 'auracss-ui': '^3.2.3', nuxt: '^3.17.0' }
+      },
+      'nuxt.config.ts': `export default defineNuxtConfig({
+  css: ['auracss-ui/dist/aura.css', '~/assets/css/main.css'],
+  app: {
+    head: {
+      title: '{{title}}',
+      meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }]
+    }
+  }
+});
+`,
+      'app.vue': `<template><NuxtPage /></template>
+`,
+      'assets/css/main.css': starterStyles,
+      'pages/index.vue': `<script setup>
+function toggleTheme() {
+  const root = document.documentElement;
+  root.dataset.auraTheme = root.dataset.auraTheme === 'light' ? 'dark' : 'light';
+}
+</script>
+
+<template>
+  <div class="starter-page"><div class="starter-shell">
+    <header class="starter-nav"><a class="starter-brand" href="#">NUXT <span class="starter-brand-accent">× AURACSS</span></a><button class="starter-theme" type="button" @click="toggleTheme">Toggle theme</button></header>
+    <main>
+      <section class="starter-hero"><div class="starter-copy"><p class="starter-proof">NUXT + AURACSS</p><h1>Build with<br /><span class="starter-accent">the full picture.</span></h1><p>A Nuxt-ready AuraCSS foundation for server-rendered pages, routing, and the interactive UI you are ready to build.</p><div class="starter-actions"><a class="starter-button starter-button-primary" href="https://nuxt.com/docs">Explore Nuxt</a><a class="starter-button starter-button-secondary" href="https://auracss.dev">Explore AuraCSS</a></div></div><div class="starter-preview"><div class="starter-preview-frame"><div class="starter-preview-bar"><span>NUXT APPLICATION</span><span class="starter-preview-live">SSR READY</span></div><div class="starter-preview-scene"><div class="starter-preview-copy"><span>SERVER TO SCREEN</span><h2>Fast pages.<br />Rich UI.</h2><p>A foundation that travels.</p></div></div><div class="starter-preview-footer"><span>Nuxt / AuraCSS</span></div></div></div></section>
+      <section class="starter-features"><div class="starter-features-intro"><h2>More than a starting page.</h2><p>Build a fast, navigable application on a Nuxt foundation.</p></div><div class="starter-feature-list"><article class="starter-feature-row"><h3>Nuxt routing</h3><p>Pages in this folder become application routes.</p></article><article class="starter-feature-row"><h3>Server ready</h3><p>Start with a framework made for modern rendering.</p></article><article class="starter-feature-row"><h3>AuraCSS UI</h3><p>Bring responsive layouts and polished components to every view.</p></article></div></section>
+    </main><footer class="starter-footer"><p>NUXT <span class="starter-brand-accent">×</span> AURACSS</p><p>Made to be made your own.</p></footer>
+  </div></div>
+</template>
+`
+    }
+  },
+  angular: {
+    label: 'Angular',
+    files: {
+      'package.json': {
+        name: '{{name}}',
+        private: true,
+        version: '1.0.0',
+        scripts: { start: 'ng serve', build: 'ng build' },
+        dependencies: {
+          '@angular/common': '^19.2.0',
+          '@angular/compiler': '^19.2.0',
+          '@angular/core': '^19.2.0',
+          '@angular/platform-browser': '^19.2.0',
+          'auracss-ui': '^3.2.3',
+          rxjs: '~7.8.0',
+          tslib: '^2.8.0',
+          'zone.js': '~0.15.0'
+        },
+        devDependencies: {
+          '@angular-devkit/build-angular': '^19.2.0',
+          '@angular/cli': '^19.2.0',
+          '@angular/compiler-cli': '^19.2.0',
+          typescript: '~5.8.0'
+        }
+      },
+      'angular.json': {
+        '$schema': './node_modules/@angular/cli/lib/config/schema.json',
+        version: 1,
+        newProjectRoot: 'projects',
+        projects: {
+          '{{name}}': {
+            projectType: 'application',
+            root: '',
+            sourceRoot: 'src',
+            architect: {
+              build: {
+                builder: '@angular-devkit/build-angular:application',
+                options: {
+                  outputPath: 'dist/{{name}}',
+                  index: 'src/index.html',
+                  browser: 'src/main.ts',
+                  polyfills: ['zone.js'],
+                  tsConfig: 'tsconfig.app.json',
+                  inlineStyleLanguage: 'css',
+                  styles: ['src/styles.css']
+                },
+                configurations: {
+                  production: { budgets: [{ type: 'initial', maximumWarning: '500kb', maximumError: '1mb' }], outputHashing: 'all' },
+                  development: { optimization: false, extractLicenses: false, sourceMap: true }
+                },
+                defaultConfiguration: 'production'
+              },
+              serve: {
+                builder: '@angular-devkit/build-angular:dev-server',
+                configurations: {
+                  production: { buildTarget: '{{name}}:build:production' },
+                  development: { buildTarget: '{{name}}:build:development' }
+                },
+                defaultConfiguration: 'development'
+              }
+            }
+          }
+        }
+      },
+      'src/index.html': `<!doctype html><html lang="en" data-aura-theme="dark"><head><meta charset="utf-8"><title>{{title}}</title><base href="/"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><app-root></app-root></body></html>
+`,
+      'src/main.ts': `import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+
+bootstrapApplication(AppComponent).catch(error => console.error(error));
+`,
+      'src/app/app.component.ts': `import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  template: \`
+    <div class="starter-page"><div class="starter-shell">
+      <header class="starter-nav"><a class="starter-brand" href="#">ANGULAR <span class="starter-brand-accent">× AURACSS</span></a><button class="starter-theme" type="button" (click)="toggleTheme()">Toggle theme</button></header>
+      <main>
+        <section class="starter-hero"><div class="starter-copy"><p class="starter-proof">ANGULAR + AURACSS</p><h1>Build with<br /><span class="starter-accent">strong foundations.</span></h1><p>A polished Angular starting point with standalone components, a structured app shell, and AuraCSS styling.</p><div class="starter-actions"><a class="starter-button starter-button-primary" href="https://angular.dev/overview">Explore Angular</a><a class="starter-button starter-button-secondary" href="https://auracss.dev">Explore AuraCSS</a></div></div><div class="starter-preview"><div class="starter-preview-frame"><div class="starter-preview-bar"><span>ANGULAR COMPONENT</span><span class="starter-preview-live">STANDALONE</span></div><div class="starter-preview-scene"><div class="starter-preview-copy"><span>BUILT TO SCALE</span><h2>Clear structure.<br />Confident UI.</h2><p>Your app, ready to grow.</p></div></div><div class="starter-preview-footer"><span>Angular / AuraCSS</span></div></div></div></section>
+        <section class="starter-features"><div class="starter-features-intro"><h2>A dependable Angular start.</h2><p>Begin with a clean component and shape the rest of your application.</p></div><div class="starter-feature-list"><article class="starter-feature-row"><h3>Standalone</h3><p>Start with Angular's standalone component model.</p></article><article class="starter-feature-row"><h3>Typed by default</h3><p>Keep your application maintainable as it grows.</p></article><article class="starter-feature-row"><h3>AuraCSS styles</h3><p>Build responsive views with ready-to-use UI foundations.</p></article></div></section>
+      </main><footer class="starter-footer"><p>ANGULAR <span class="starter-brand-accent">×</span> AURACSS</p><p>Made to be made your own.</p></footer>
+    </div></div>
+  \`,
+  styles: []
+})
+export class AppComponent {
+  toggleTheme() {
+    const root = document.documentElement;
+    root.dataset.auraTheme = root.dataset.auraTheme === 'light' ? 'dark' : 'light';
+  }
+}
+`,
+      'src/styles.css': `@import 'auracss-ui/dist/aura.css';\n\n${starterStyles}`,
+      'tsconfig.json': {
+        compileOnSave: false,
+        compilerOptions: {
+          baseUrl: './',
+          outDir: './dist/out-tsc',
+          forceConsistentCasingInFileNames: true,
+          strict: true,
+          noImplicitOverride: true,
+          noPropertyAccessFromIndexSignature: true,
+          noImplicitReturns: true,
+          noFallthroughCasesInSwitch: true,
+          sourceMap: true,
+          declaration: false,
+          downlevelIteration: true,
+          experimentalDecorators: true,
+          moduleResolution: 'bundler',
+          importHelpers: true,
+          target: 'ES2022',
+          module: 'preserve',
+          useDefineForClassFields: false,
+          lib: ['ES2022', 'dom']
+        },
+        angularCompilerOptions: { enableI18nLegacyMessageIdFormat: false, strictInjectionParameters: true, strictInputAccessModifiers: true, strictTemplates: true }
+      },
+      'tsconfig.app.json': {
+        extends: './tsconfig.json',
+        compilerOptions: { outDir: './out-tsc/app', types: [] },
+        files: ['src/main.ts'],
+        include: ['src/**/*.d.ts']
+      }
+    }
+  },
+  svelte: {
+    label: 'SvelteKit',
+    files: {
+      'package.json': {
+        name: '{{name}}',
+        private: true,
+        version: '1.0.0',
+        type: 'module',
+        scripts: { dev: 'vite dev', build: 'vite build', preview: 'vite preview', check: 'svelte-check --tsconfig ./jsconfig.json' },
+        dependencies: { 'auracss-ui': '^3.2.3' },
+        devDependencies: {
+          '@sveltejs/adapter-auto': '^6.0.0',
+          '@sveltejs/kit': '^2.20.0',
+          '@sveltejs/vite-plugin-svelte': '^5.0.0',
+          svelte: '^5.0.0',
+          'svelte-check': '^4.0.0',
+          typescript: '^5.8.0',
+          vite: '^6.0.0'
+        }
+      },
+      'svelte.config.js': `import adapter from '@sveltejs/adapter-auto';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+
+export default {
+  preprocess: vitePreprocess(),
+  kit: { adapter: adapter() }
+};
+`,
+      'vite.config.js': `import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({ plugins: [sveltekit()] });
+`,
+      'src/app.html': `<!doctype html><html lang="en" data-aura-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{title}}</title>%sveltekit.head%</head><body data-sveltekit-preload-data="hover"><div style="display: contents">%sveltekit.body%</div></body></html>
+`,
+      'src/routes/+layout.svelte': `<script>
+  import 'auracss-ui';
+  import 'auracss-ui/dist/aura.css';
+  import '../app.css';
+
+  let { children } = $props();
+</script>
+
+{@render children()}
+`,
+      'src/routes/+page.svelte': `<script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    root.dataset.auraTheme = root.dataset.auraTheme === 'light' ? 'dark' : 'light';
+  }
+</script>
+
+<div class="starter-page"><div class="starter-shell">
+  <header class="starter-nav"><a class="starter-brand" href="/">SVELTE <span class="starter-brand-accent">× AURACSS</span></a><button class="starter-theme" type="button" onclick={toggleTheme}>Toggle theme</button></header>
+  <main>
+    <section class="starter-hero"><div class="starter-copy"><p class="starter-proof">SVELTEKIT + AURACSS</p><h1>Build with<br /><span class="starter-accent">less in the way.</span></h1><p>A SvelteKit starting screen that pairs expressive Svelte components with the responsive AuraCSS design system.</p><div class="starter-actions"><a class="starter-button starter-button-primary" href="https://svelte.dev/docs/kit">Explore SvelteKit</a><a class="starter-button starter-button-secondary" href="https://auracss.dev">Explore AuraCSS</a></div></div><div class="starter-preview"><div class="starter-preview-frame"><div class="starter-preview-bar"><span>SVELTE COMPONENT</span><span class="starter-preview-live">COMPILED</span></div><div class="starter-preview-scene"><div class="starter-preview-copy"><span>COMPILE-TIME MAGIC</span><h2>Less boilerplate.<br />More making.</h2><p>A light start for bold ideas.</p></div></div><div class="starter-preview-footer"><span>SvelteKit / AuraCSS</span></div></div></div></section>
+    <section class="starter-features"><div class="starter-features-intro"><h2>A simpler path to a complete app.</h2><p>Start with file-based routes and build the experience you need.</p></div><div class="starter-feature-list"><article class="starter-feature-row"><h3>Svelte components</h3><p>Keep your UI expressive and close to its markup.</p></article><article class="starter-feature-row"><h3>File-based routes</h3><p>Organize pages with SvelteKit's familiar routing model.</p></article><article class="starter-feature-row"><h3>Accessible styles</h3><p>Use AuraCSS utilities and components as your foundation.</p></article></div></section>
+  </main><footer class="starter-footer"><p>SVELTE <span class="starter-brand-accent">×</span> AURACSS</p><p>Made to be made your own.</p></footer>
+</div></div>
+`,
+      'src/app.css': starterStyles,
+      'jsconfig.json': { extends: './.svelte-kit/tsconfig.json', compilerOptions: { allowJs: true, checkJs: true, esModuleInterop: true, forceConsistentCasingInFileNames: true, resolveJsonModule: true, skipLibCheck: true, sourceMap: true, strict: true, moduleResolution: 'bundler' } }
+    }
+  },
+  lit: {
+    label: 'Lit',
+    files: {
+      'package.json': {
+        name: '{{name}}',
+        private: true,
+        version: '1.0.0',
+        type: 'module',
+        scripts: { dev: 'vite', build: 'vite build', preview: 'vite preview' },
+        dependencies: { 'auracss-ui': '^3.2.3', lit: '^3.2.0' },
+        devDependencies: { vite: '^6.0.0' }
+      },
+      'index.html': `<!doctype html><html lang="en" data-aura-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{title}}</title></head><body><aura-app></aura-app><script type="module" src="/src/main.js"></script></body></html>
+`,
+      'src/main.js': `import 'auracss-ui';
+import 'auracss-ui/dist/aura.css';
+import './style.css';
+import './aura-app.js';
+`,
+      'src/aura-app.js': `import { LitElement, html } from 'lit';
+
+class AuraApp extends LitElement {
+  createRenderRoot() {
+    return this;
+  }
+
+  toggleTheme() {
+    const root = document.documentElement;
+    root.dataset.auraTheme = root.dataset.auraTheme === 'light' ? 'dark' : 'light';
+  }
+
+  render() {
+    return html\`
+      <div class="starter-page"><div class="starter-shell">
+        <header class="starter-nav"><a class="starter-brand" href="#">LIT <span class="starter-brand-accent">× AURACSS</span></a><button class="starter-theme" type="button" @click=\${this.toggleTheme}>Toggle theme</button></header>
+        <main>
+          <section class="starter-hero"><div class="starter-copy"><p class="starter-proof">LIT + AURACSS</p><h1>Build with<br /><span class="starter-accent">web standards.</span></h1><p>A Lit-powered starting point for reusable custom elements, with AuraCSS providing the visual foundation.</p><div class="starter-actions"><a class="starter-button starter-button-primary" href="https://lit.dev/docs/">Explore Lit</a><a class="starter-button starter-button-secondary" href="https://auracss.dev">Explore AuraCSS</a></div></div><div class="starter-preview"><div class="starter-preview-frame"><div class="starter-preview-bar"><span>CUSTOM ELEMENT</span><span class="starter-preview-live">WEB COMPONENT</span></div><div class="starter-preview-scene"><div class="starter-preview-copy"><span>BUILT ON THE PLATFORM</span><h2>Reusable by<br />design.</h2><p>One component. Many places.</p></div></div><div class="starter-preview-footer"><span>Lit / AuraCSS</span></div></div></div></section>
+          <section class="starter-features"><div class="starter-features-intro"><h2>A web component foundation.</h2><p>Start composing framework-friendly elements with concise templates.</p></div><div class="starter-feature-list"><article class="starter-feature-row"><h3>Custom elements</h3><p>Build reusable components on native browser standards.</p></article><article class="starter-feature-row"><h3>Reactive updates</h3><p>Use Lit's efficient rendering for interactive interfaces.</p></article><article class="starter-feature-row"><h3>Portable UI</h3><p>Pair encapsulated components with AuraCSS utility styles.</p></article></div></section>
+        </main><footer class="starter-footer"><p>LIT <span class="starter-brand-accent">×</span> AURACSS</p><p>Made to be made your own.</p></footer>
+      </div></div>
+    \`;
+  }
+}
+
+customElements.define('aura-app', AuraApp);
+`,
+      'src/style.css': starterStyles
+    }
+  },
+  astro: {
+    label: 'Astro',
+    files: {
+      'package.json': {
+        name: '{{name}}',
+        private: true,
+        version: '1.0.0',
+        type: 'module',
+        scripts: { dev: 'astro dev', build: 'astro build', preview: 'astro preview' },
+        dependencies: { 'auracss-ui': '^3.2.3', astro: '^5.0.0' }
+      },
+      'astro.config.mjs': `import { defineConfig } from 'astro/config';
+
+export default defineConfig({});
+`,
+      'src/styles/global.css': `@import 'auracss-ui/dist/aura.css';\n\n${starterStyles}`,
+      'src/pages/index.astro': `---
+import '../styles/global.css';
+const title = '{{title}}';
+---
+<!doctype html>
+<html lang="en" data-aura-theme="dark">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title></head>
+  <body>
+    <div class="starter-page"><div class="starter-shell">
+      <header class="starter-nav"><a class="starter-brand" href="#">ASTRO <span class="starter-brand-accent">× AURACSS</span></a><button class="starter-theme" id="theme-toggle" type="button">Toggle theme</button></header>
+      <main>
+        <section class="starter-hero"><div class="starter-copy"><p class="starter-proof">ASTRO + AURACSS</p><h1>Build with<br /><span class="starter-accent">only what you need.</span></h1><p>An Astro starter with a content-first foundation and AuraCSS styling, ready for fast pages and interactive islands.</p><div class="starter-actions"><a class="starter-button starter-button-primary" href="https://docs.astro.build/">Explore Astro</a><a class="starter-button starter-button-secondary" href="https://auracss.dev">Explore AuraCSS</a></div></div><div class="starter-preview"><div class="starter-preview-frame"><div class="starter-preview-bar"><span>ASTRO PAGE</span><span class="starter-preview-live">ISLAND READY</span></div><div class="starter-preview-scene"><div class="starter-preview-copy"><span>CONTENT FIRST</span><h2>Less shipped.<br />More experienced.</h2><p>Fast by default. Yours by design.</p></div></div><div class="starter-preview-footer"><span>Astro / AuraCSS</span></div></div></div></section>
+        <section class="starter-features"><div class="starter-features-intro"><h2>A bright start for content-rich sites.</h2><p>Keep pages lean and add interactivity exactly where it belongs.</p></div><div class="starter-feature-list"><article class="starter-feature-row"><h3>Astro pages</h3><p>Build page-first experiences with Astro components.</p></article><article class="starter-feature-row"><h3>Islands architecture</h3><p>Bring client-side interaction only to the parts that need it.</p></article><article class="starter-feature-row"><h3>Lean styling</h3><p>Use AuraCSS as a responsive base without a UI runtime dependency.</p></article></div></section>
+      </main><footer class="starter-footer"><p>ASTRO <span class="starter-brand-accent">×</span> AURACSS</p><p>Made to be made your own.</p></footer>
+    </div></div>
+    <script>
+      document.querySelector('#theme-toggle')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        root.dataset.auraTheme = root.dataset.auraTheme === 'light' ? 'dark' : 'light';
+      });
+    </script>
+  </body>
+</html>
+`
+    }
+  },
+  solid: {
+    label: 'Solid (Vite)',
+    files: {
+      'package.json': {
+        name: '{{name}}',
+        private: true,
+        version: '1.0.0',
+        type: 'module',
+        scripts: { dev: 'vite', build: 'vite build', preview: 'vite preview' },
+        dependencies: { 'auracss-ui': '^3.2.3', 'solid-js': '^1.9.0' },
+        devDependencies: { 'vite-plugin-solid': '^2.11.0', vite: '^6.0.0' }
+      },
+      'index.html': `<!doctype html><html lang="en" data-aura-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{title}}</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+`,
+      'vite.config.js': `import { defineConfig } from 'vite';
+import solid from 'vite-plugin-solid';
+
+export default defineConfig({ plugins: [solid()] });
+`,
+      'src/main.jsx': `import { render } from 'solid-js/web';
+import App from './App.jsx';
+import 'auracss-ui';
+import 'auracss-ui/dist/aura.css';
+import './style.css';
+
+render(() => <App />, document.getElementById('root'));
+`,
+      'src/App.jsx': `export default function App() {
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    root.dataset.auraTheme = root.dataset.auraTheme === 'light' ? 'dark' : 'light';
+  };
+
+  return (
+    <div class="starter-page"><div class="starter-shell">
+      <header class="starter-nav"><a class="starter-brand" href="#">SOLID <span class="starter-brand-accent">× AURACSS</span></a><button class="starter-theme" type="button" onClick={toggleTheme}>Toggle theme</button></header>
+      <main>
+        <section class="starter-hero"><div class="starter-copy"><p class="starter-proof">SOLID + AURACSS</p><h1>Build with<br /><span class="starter-accent">precision and speed.</span></h1><p>A SolidJS starter with fine-grained reactivity and AuraCSS components, ready for your next fast interface.</p><div class="starter-actions"><a class="starter-button starter-button-primary" href="https://docs.solidjs.com/">Explore Solid</a><a class="starter-button starter-button-secondary" href="https://auracss.dev">Explore AuraCSS</a></div></div><div class="starter-preview"><div class="starter-preview-frame"><div class="starter-preview-bar"><span>SOLID COMPONENT</span><span class="starter-preview-live">REACTIVE</span></div><div class="starter-preview-scene"><div class="starter-preview-copy"><span>FINE-GRAINED</span><h2>Precise updates.<br />Fluid feel.</h2><p>Performance from the first render.</p></div></div><div class="starter-preview-footer"><span>Solid / AuraCSS</span></div></div></div></section>
+        <section class="starter-features"><div class="starter-features-intro"><h2>Direct, fine-grained reactivity.</h2><p>Start from a small component and scale into a fast application.</p></div><div class="starter-feature-list"><article class="starter-feature-row"><h3>Solid primitives</h3><p>Compose interfaces with small, focused reactive building blocks.</p></article><article class="starter-feature-row"><h3>Vite powered</h3><p>Get a familiar development server and production build.</p></article><article class="starter-feature-row"><h3>AuraCSS styling</h3><p>Shape responsive views with a flexible design foundation.</p></article></div></section>
+      </main><footer class="starter-footer"><p>SOLID <span class="starter-brand-accent">×</span> AURACSS</p><p>Made to be made your own.</p></footer>
+    </div></div>
+  );
+}
+`,
+      'src/style.css': starterStyles
+    }
   }
 };
+
+for (const template of Object.values(templates)) {
+  template.files['.prettierignore'] = 'node_modules\n.next\n.env*.local\n*.tsbuildinfo\n';
+  template.files['.prettierrc'] = `${JSON.stringify({
+    semi: true,
+    singleQuote: true,
+    tabWidth: 2,
+    trailingComma: 'all',
+    printWidth: 100,
+    bracketSpacing: true,
+    arrowParens: 'always'
+  }, null, 2)}\n`;
+  template.files['types.d.ts'] = 'declare module "*.css";\n';
+  const packageJson = template.files['package.json'];
+  packageJson.devDependencies = packageJson.devDependencies || {};
+  packageJson.devDependencies.prettier = '^3.6.2';
+}
 
 function parseArgs(args) {
   const options = { template: null, skipInstall: false, yes: false, projectName: null };
@@ -1177,10 +1640,10 @@ function parseArgs(args) {
 }
 
 function printHelp() {
-  console.log(`Usage: npm create @sarus1997/auracss@latest [project-directory] [options]
+  console.log(`Usage: npm create auracss@latest [project-directory] [options]
 
 Options:
-  -t, --template <name>  Starter: html, vite, react, next
+  -t, --template <name>  Starter: ${Object.keys(templates).join(', ')}
   -y, --yes              Use defaults for prompts
       --skip-install     Do not run npm install
   -h, --help             Show this help
@@ -1222,7 +1685,8 @@ async function run() {
         Object.entries(templates).forEach(([key, template], index) => {
           console.log(`  ${index + 1}. ${template.label} (${key})`);
         });
-        const selected = await ask('Starter number', '1', ['1', '2', '3', '4'], rl);
+        const starterNumbers = Object.keys(templates).map((_, index) => String(index + 1));
+        const selected = await ask('Starter number', '1', starterNumbers, rl);
         options.template = Object.keys(templates)[Number(selected) - 1];
       }
     }
@@ -1244,7 +1708,8 @@ async function run() {
         fs.writeFileSync(target, contents.replaceAll('{{name}}', projectName).replaceAll('{{title}}', projectName));
       } else {
         const serialized = JSON.stringify(contents, null, 2)
-          .replaceAll('"{{name}}"', JSON.stringify(projectName));
+          .replaceAll('{{name}}', projectName)
+          .replaceAll('{{title}}', projectName);
         fs.writeFileSync(target, `${serialized}\n`);
       }
     }
