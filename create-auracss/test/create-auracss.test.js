@@ -23,6 +23,30 @@ test('generates each starter without installing dependencies', () => {
       assert.equal(packageJson.name, template);
       assert.ok(packageJson.dependencies['auracss-ui']);
       assert.ok(fs.existsSync(path.join(projectDir, template === 'next' ? 'app/globals.css' : 'index.html')));
+
+      const pagePath = template === 'react'
+        ? 'src/App.jsx'
+        : template === 'next'
+          ? 'app/page.tsx'
+          : 'index.html';
+      const stylePath = template === 'html'
+        ? 'styles.css'
+        : template === 'next'
+          ? 'app/globals.css'
+          : 'src/style.css';
+      const page = fs.readFileSync(path.join(projectDir, pagePath), 'utf8');
+      const styles = fs.readFileSync(path.join(projectDir, stylePath), 'utf8');
+      assert.match(page, /Build with/);
+      assert.match(page, /starter-preview/);
+      assert.match(styles, /starter-hero/);
+      assert.match(styles, /prefers-reduced-motion/);
+
+      if (template === 'next') {
+        const themeToggle = fs.readFileSync(path.join(projectDir, 'app/ThemeToggle.tsx'), 'utf8');
+        assert.match(themeToggle, /localStorage\.setItem/);
+      } else {
+        assert.match(page, /Aura\.toggleTheme\(\)/);
+      }
     }
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
