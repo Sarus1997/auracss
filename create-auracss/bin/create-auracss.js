@@ -230,7 +230,7 @@ function parseArgs(args) {
 }
 
 function printHelp() {
-  console.log(`Usage: npm create auracss@latest [project-directory] [options]
+  console.log(`Usage: npm create @sarus1997/auracss@latest [project-directory] [options]
 
 Options:
   -t, --template <name>  Starter: html, vite, react, next

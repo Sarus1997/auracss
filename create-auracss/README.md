@@ -3,13 +3,13 @@
 Scaffold an AuraCSS starter project:
 
 ```sh
-npm create auracss@latest
+npm create @sarus1997/auracss@latest
 ```
 
 Choose Vanilla HTML, Vite, React (Vite), or Next.js (App Router). To select a starter non-interactively:
 
 ```sh
-npm create auracss@latest my-app -- --template react
+npm create @sarus1997/auracss@latest my-app -- --template react
 ```
 
 The generator can install dependencies after creating the project. Pass `--skip-install` to defer installation, or `--yes` to accept the defaults.
@@ -22,4 +22,4 @@ This package is published separately from `auracss-ui`. From this directory, pub
 npm publish --access public
 ```
 
-After publication, `npm create auracss@latest` will resolve to this package.
+After publication, `npm create @sarus1997/auracss@latest` will resolve to this package.
