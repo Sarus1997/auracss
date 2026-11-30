@@ -1,6 +1,6 @@
 {
-  "name": "create-auracss",
-  "version": "1.0.0",
+  "name": "@sarus1997/create-auracss",
+  "version": "1.0.1",
   "description": "Create a starter project using AuraCSS",
   "bin": {
     "create-auracss": "bin/create-auracss.js"
